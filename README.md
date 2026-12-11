@@ -65,7 +65,7 @@ Every scene plays automatically, once, when it comes into view. Nothing is pinne
 
 ## Music
 
-`public/audio/wedding-theme.mp3` is an **original instrumental composed for this site**. It has a tanpura drone, a shehnai-style reed melody in a Pilu/Khamaj mood, santoor sparkle and a soft keherwa dholak. It was synthesised from scratch with `scripts/compose-music.py`, using no samples and no third-party recordings, so there is nothing to license. It loops seamlessly.
+`public/audio/wedding-theme.mp3` is an **original instrumental composed for this site**. Its brighter D-major melody, plucked-string arpeggios and light dholak groove are designed for a cheerful wedding feel. It is synthesised from scratch with `scripts/compose-music.mjs`, using no samples or third-party recordings, and loops seamlessly.
 
 How the music works:
 
@@ -74,11 +74,10 @@ How the music works:
 - It pauses when the tab is hidden and resumes when the guest comes back.
 - The floating button at the bottom right turns it on and off.
 
-To regenerate or change the track (needs Python 3 + numpy, and ffmpeg):
+To regenerate the track:
 
 ```bash
-python3 scripts/compose-music.py theme.wav
-ffmpeg -i theme.wav -b:a 128k public/audio/wedding-theme.mp3
+npm run music
 ```
 
 To use your own track, replace `public/audio/wedding-theme.mp3` and keep the same file name.
@@ -159,7 +158,7 @@ public/
   audio/wedding-theme.mp3  original music
   og.jpg                   WhatsApp/social preview
 scripts/
-  compose-music.py         theme generator
+  compose-music.mjs        theme generator
 ```
 
 ## Mobile fix (Mehwash-Monu-Wedding-Mobile-Fixed)
