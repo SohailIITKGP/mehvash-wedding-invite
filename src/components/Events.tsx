@@ -28,14 +28,14 @@ export default function Events() {
   useScene(
     root,
     ({ tl, q }) => {
-      gsap.set(q(".ev-head > *"), { opacity: 0, y: 16 });
-      gsap.set(q(".ev-row"), { opacity: 0, y: 28 });
+      gsap.set(q(".ev-head > *"), { y: 10 });
+      gsap.set(q(".ev-row"), { y: 14 });
       gsap.set(q(".ev-rule"), { scaleX: 0, transformOrigin: "0 50%" });
-      tl.to(q(".ev-head > *"), { opacity: 1, y: 0, duration: 1, stagger: 0.12, ease: "power3.out" }, 0)
+      tl.to(q(".ev-head > *"), { y: 0, duration: 0.5, stagger: 0.05, ease: "power2.out" }, 0)
         .to(q(".ev-rule"), { scaleX: 1, duration: 1.2, stagger: 0.18, ease: "power2.inOut" }, 0.3)
-        .to(q(".ev-row"), { opacity: 1, y: 0, duration: 1, stagger: 0.18, ease: "power3.out" }, 0.45);
+        .to(q(".ev-row"), { y: 0, duration: 0.55, stagger: 0.06, ease: "power2.out" }, 0.05);
     },
-    { threshold: 0.2 },
+    { threshold: 0.1 },
   );
 
   return (
@@ -59,7 +59,7 @@ export default function Events() {
                     <span className="block font-latin text-[clamp(2.8rem,9vw,4.4rem)] font-medium leading-none" style={{ color: lead }}>
                       {num}
                     </span>
-                    <span className="mt-1 block font-serif text-[0.9rem] text-ink/60">{month}</span>
+                    <span className="mt-1 block font-serif text-[0.9rem] text-ink/75">{month}</span>
                   </div>
                   <div className="min-w-0 divide-y divide-gold/20">
                     {group.map((ev) => (
@@ -71,7 +71,7 @@ export default function Events() {
                             </svg>
                             {ev.name}
                           </h3>
-                          <p className="mt-1 font-serif text-[1rem] text-ink/65">{ev.note}</p>
+                          <p className="mt-1 font-serif text-[1rem] text-ink/75">{ev.note}</p>
                           {ev.venue && (
                             <p className="mt-3 inline-block border-l-2 pl-3 font-serif text-[1.02rem] leading-snug text-burgundy" style={{ borderColor: ACCENT[ev.id] }}>
                               {ev.venue.name}, {ev.venue.area}

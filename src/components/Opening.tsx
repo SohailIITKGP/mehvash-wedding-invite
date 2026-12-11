@@ -1,10 +1,10 @@
 "use client";
 
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { memo, useEffect, useRef, useState, type CSSProperties } from "react";
 import gsap from "gsap";
 import { useMusic } from "./Music";
 import { applyCam, type Cam } from "@/lib/camera";
-import { archPath, petalRing, sagPoints, seeded } from "@/lib/svg";
+import { archPath, sagPoints, seeded } from "@/lib/svg";
 import { wedding } from "@/lib/wedding";
 
 /* World: 1000 wide; the venue entrance stands on y = 1000. */
@@ -12,20 +12,39 @@ const ARCH = { x: 320, w: 360, top: 250, spring: 520 };
 const REST: Cam = { cx: 500, W: 780, b: 1010 };
 const PUSH: Cam = { cx: 500, W: 150, b: 905 };
 
+/**
+ * A hanging strand of flowers. Beads are drawn as round-capped dashes along one
+ * line per colour (a dot every 13 units), so a strand is ~8 nodes instead of ~56:
+ * the same look at a fraction of the DOM/hydration cost.
+ */
 function Strand({ x, y0, len, colors, i }: { x: number; y0: number; len: number; colors: string[]; i: number }) {
   const n = Math.floor(len / 13);
+  const L = n * 13;
+  const period = colors.length * 13;
   return (
     <g transform={`translate(${x} ${y0})`}>
       <g className="strand" style={{ animationDelay: `${-((i * 0.37) % 4.5)}s`, animationDuration: `${4 + (i % 3) * 0.6}s` }}>
         <line x1="0" y1="0" x2="0" y2={len} stroke="#d9c9a0" strokeWidth="0.6" opacity="0.6" />
-        {Array.from({ length: n }).map((_, k) => {
-          const c = colors[(k + i) % colors.length];
-          return k % 5 === 4 ? (
-            <path key={k} d={petalRing(5, 0.5, 6.5, 3.6, i)} transform={`translate(0 ${k * 13 + 6})`} fill={c} />
-          ) : (
-            <circle key={k} cx="0" cy={k * 13 + 6} r={k % 2 ? 4 : 4.8} fill={c} />
+        {colors.map((c, ci) => {
+          // bead k gets colour (k + i) % n → bead positions for this colour: k ≡ ci - i (mod n)
+          const first = (((ci - i) % colors.length) + colors.length) % colors.length;
+          return (
+            <line
+              key={ci}
+              x1="0"
+              y1={6 + first * 13}
+              x2="0"
+              y2={L + 6}
+              stroke={c}
+              strokeWidth={ci % 2 ? 8 : 9.4}
+              strokeLinecap="round"
+              strokeDasharray={`0.01 ${period - 0.01}`}
+            />
           );
         })}
+        {/* a slightly larger blossom every fifth bead */}
+        <line x1="0" y1={4 * 13 + 6} x2="0" y2={L + 6} stroke={colors[(i + 1) % colors.length] === "#FFFDF6" ? "#F3C9D2" : colors[(i + 1) % colors.length]} strokeWidth="12" strokeLinecap="round" strokeDasharray={`0.01 ${65 - 0.01}`} opacity="0.95" />
+        <line x1="0" y1={4 * 13 + 6} x2="0" y2={L + 6} stroke="#FFF6E2" strokeWidth="4" strokeLinecap="round" strokeDasharray={`0.01 ${65 - 0.01}`} />
       </g>
     </g>
   );
@@ -185,6 +204,9 @@ function OpeningArt() {
   );
 }
 
+/** The artwork is static: tapping the button must not re-render hundreds of SVG nodes. */
+const OpeningArtMemo = memo(OpeningArt);
+
 export default function Opening({ onDone }: { onDone: () => void }) {
   const root = useRef<HTMLDivElement>(null);
   const svg = useRef<SVGSVGElement>(null);
@@ -202,8 +224,9 @@ export default function Opening({ onDone }: { onDone: () => void }) {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const ctx = gsap.context(() => {
       if (reduce) return;
-      gsap.from(".op-text > *", { autoAlpha: 0, y: 18, duration: 1.4, stagger: 0.25, ease: "power3.out", delay: 0.3 });
-      gsap.from(cam.current, { W: 900, duration: 4, ease: "power2.out", onUpdate: apply });
+      // the names are readable from the first frame: only a short settle, never a fade from zero
+      gsap.from(".op-text > *", { y: 12, opacity: 0.45, duration: 0.7, stagger: 0.08, ease: "power2.out" });
+      gsap.from(cam.current, { W: 860, duration: 2, ease: "power2.out", onUpdate: apply });
     }, root);
     return () => {
       window.removeEventListener("resize", r);
@@ -220,50 +243,50 @@ export default function Opening({ onDone }: { onDone: () => void }) {
     start(); // user gesture → music fades in
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (reduce) {
-      gsap.to(root.current, { autoAlpha: 0, duration: 0.5, onComplete: finish });
+      gsap.to(root.current, { autoAlpha: 0, duration: 0.3, onComplete: finish });
       return;
     }
     const q = gsap.utils.selector(root);
+    root.current?.classList.add("is-entering"); // stop the idle twinkle; GSAP lights the bulbs now
     const tl = gsap.timeline({ onComplete: finish });
-    // 1 — the lights come up
-    tl.to(q(".op-text"), { autoAlpha: 0, y: -10, duration: 0.6, ease: "power2.in" }, 0)
-      .to(q(".op-bulb"), { opacity: 0.45, duration: 0.9, stagger: { each: 0.004, from: "center" } }, 0.1)
-      .to(q(".op-bulb-core"), { opacity: 1, duration: 0.6, stagger: { each: 0.004, from: "center" } }, 0.1)
-      .to(q(".op-lantern, .op-win"), { opacity: 0.95, duration: 1 }, 0.3)
-      .to(q(".op-lantern-glow"), { opacity: 0.9, duration: 1 }, 0.3)
-      .to(q(".op-outline"), { opacity: 1, duration: 0.8 }, 0.5)
-      // 2 — the floral curtains part
-      .to(q(".op-court-dim"), { opacity: 0, duration: 1.8, ease: "power1.inOut" }, 0.9)
-      .to(q(".op-court-halo"), { opacity: 1, duration: 1.6 }, 1.2)
-      .to(q(".op-curtain-l"), { x: -ARCH.w * 0.44, scaleX: 0.55, transformOrigin: `${ARCH.x}px 0px`, duration: 2, ease: "power2.inOut" }, 0.9)
-      .to(q(".op-curtain-r"), { x: ARCH.w * 0.44, scaleX: 0.55, transformOrigin: `${ARCH.x + ARCH.w}px 0px`, duration: 2, ease: "power2.inOut" }, 0.9)
-      // 3 — walk in through the entrance
-      .to(cam.current, { ...PUSH, duration: 2.2, ease: "power2.in", onUpdate: apply }, 2.2)
-      .to(q(".op-flood"), { opacity: 1, duration: 0.8, ease: "power1.in" }, 3.6)
-      .set({}, {}, 4.5);
+    // ≈1.8 s in total: lights up → curtains part → walk in → warm flood → site
+    tl.to(q(".op-text"), { autoAlpha: 0, y: -8, duration: 0.35, ease: "power2.in" }, 0)
+      .to(q(".op-bulb"), { opacity: 0.45, duration: 0.5 }, 0)
+      .to(q(".op-bulb-core"), { opacity: 1, duration: 0.4 }, 0)
+      .to(q(".op-lantern, .op-win"), { opacity: 0.95, duration: 0.6 }, 0.1)
+      .to(q(".op-lantern-glow"), { opacity: 0.9, duration: 0.6 }, 0.1)
+      .to(q(".op-outline"), { opacity: 1, duration: 0.5 }, 0.15)
+      // the floral curtains part
+      .to(q(".op-court-dim"), { opacity: 0, duration: 0.9, ease: "power1.inOut" }, 0.2)
+      .to(q(".op-court-halo"), { opacity: 1, duration: 0.8 }, 0.3)
+      .to(q(".op-curtain-l"), { x: -ARCH.w * 0.44, scaleX: 0.55, transformOrigin: `${ARCH.x}px 0px`, duration: 1, ease: "power2.inOut" }, 0.2)
+      .to(q(".op-curtain-r"), { x: ARCH.w * 0.44, scaleX: 0.55, transformOrigin: `${ARCH.x + ARCH.w}px 0px`, duration: 1, ease: "power2.inOut" }, 0.2)
+      // walk in through the entrance, then the warm light takes over
+      .to(cam.current, { ...PUSH, duration: 1, ease: "power2.in", onUpdate: apply }, 0.75)
+      .to(q(".op-flood"), { opacity: 1, duration: 0.45, ease: "power1.in" }, 1.3);
   };
 
   return (
     <div ref={root} className="opening-root fixed inset-0 z-[60] overflow-hidden bg-[#0f0714]" role="dialog" aria-modal="true" aria-label="स्वागत">
       <svg ref={svg} className="absolute inset-0 h-full w-full" viewBox="110 230 780 780" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-        <OpeningArt />
+        <OpeningArtMemo />
       </svg>
       {/* gentle scrims for text legibility */}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-[42%] bg-gradient-to-b from-[#0f0714]/80 via-[#0f0714]/35 to-transparent" />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-[#0f0714]/85 to-transparent" />
 
-      <div className="op-text absolute inset-x-0 top-0 flex flex-col items-center px-6 pt-[max(2.6rem,7svh)] text-center">
-        <p className="font-serif text-[0.95rem] text-champagne/75">दावत-ए-शादी</p>
-        <h1 className="mt-3 flex flex-col items-center font-display leading-[1.08] md:flex-row md:items-center md:gap-5" aria-label={wedding.couple}>
-          <span className="gold-text gold-shine text-[clamp(2.6rem,10vw,4.6rem)]">{wedding.coupleParts[0]}</span>
+      <div className="op-text absolute inset-x-0 top-0 flex flex-col items-center px-6 pt-[max(2.6rem,7svh)] text-center [@media(max-height:620px)]:pt-5">
+        <p className="font-serif text-[0.95rem] text-champagne/85">दावत-ए-शादी</p>
+        <h1 className="mt-3 [@media(max-height:620px)]:mt-1 flex flex-col items-center font-display leading-[1.08] md:flex-row md:items-center md:gap-5" aria-label={wedding.couple}>
+          <span className="gold-text gold-shine text-[clamp(2.6rem,10vw,4.6rem)] [@media(max-height:620px)]:text-[2.2rem]">{wedding.coupleParts[0]}</span>
           <span className="my-1 flex items-center gap-3 font-serif text-[clamp(1.05rem,3.6vw,1.35rem)] text-rose md:my-0 md:pt-3">
             <span className="h-px w-8 bg-gradient-to-r from-transparent to-rose/70" />
             {wedding.coupleParts[1]}
             <span className="h-px w-8 bg-gradient-to-l from-transparent to-rose/70" />
           </span>
-          <span className="gold-text gold-shine text-[clamp(2.6rem,10vw,4.6rem)]">{wedding.coupleParts[2]}</span>
+          <span className="gold-text gold-shine text-[clamp(2.6rem,10vw,4.6rem)] [@media(max-height:620px)]:text-[2.2rem]">{wedding.coupleParts[2]}</span>
         </h1>
-        <p className="mt-3 font-serif text-[clamp(1.05rem,3.6vw,1.3rem)] text-ivory/85">{wedding.weddingDateShort}</p>
+        <p className="mt-3 font-serif text-[clamp(1.05rem,3.6vw,1.3rem)] text-ivory/90 [text-shadow:0_1px_8px_rgba(15,7,20,0.9)] [@media(max-height:620px)]:mt-1">{wedding.weddingDateShort}</p>
       </div>
 
       <div className="op-text absolute inset-x-0 bottom-0 flex justify-center px-6 pb-[max(2.8rem,calc(env(safe-area-inset-bottom)+1.6rem),7svh)]">

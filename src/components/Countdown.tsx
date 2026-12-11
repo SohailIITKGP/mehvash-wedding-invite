@@ -46,7 +46,7 @@ export default function Countdown({ className = "" }: { className?: string }) {
           <span className="block font-latin text-[clamp(2rem,8vw,3.2rem)] font-medium leading-none tabular-nums text-champagne">
             {v === null ? "--" : String(v).padStart(2, "0")}
           </span>
-          <span className="mt-2 block font-serif text-[0.92rem] text-ivory/65">{label}</span>
+          <span className="mt-2 block font-serif text-[0.92rem] text-ivory/80">{label}</span>
         </div>
       ))}
     </div>

@@ -70,14 +70,14 @@ export default function Venue() {
     root,
     ({ tl, q }) => {
       gsap.set(q(".vn-hall"), { clipPath: "inset(100% 0 0 0)", y: 30 });
-      gsap.set(q(".vn-text > *"), { opacity: 0, y: 16 });
-      tl.to(q(".vn-hall"), { clipPath: "inset(0% 0 0 0)", y: 0, duration: 1.6, ease: "expo.out" }, 0).to(
+      gsap.set(q(".vn-text > *"), { y: 10 });
+      tl.to(q(".vn-hall"), { clipPath: "inset(0% 0 0 0)", y: 0, duration: 1.1, ease: "expo.out" }, 0).to(
         q(".vn-text > *"),
-        { opacity: 1, y: 0, stagger: 0.12, duration: 0.9, ease: "power3.out" },
-        0.4,
+        { y: 0, stagger: 0.05, duration: 0.6, ease: "power2.out" },
+        0,
       );
     },
-    { threshold: 0.3 },
+    { threshold: 0.2 },
   );
 
   return (
@@ -86,7 +86,7 @@ export default function Venue() {
       <div className="relative mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2 md:gap-14">
         <div className="vn-hall relative overflow-hidden rounded-t-[999px] border border-gold/30 bg-gradient-to-b from-[#4d2752] to-[#2b1530] px-5 pb-4 pt-14">
           <Hall />
-          <p className="mt-2 text-center font-sans text-xs text-champagne/55">कलात्मक चित्र</p>
+          <p className="mt-2 text-center font-sans text-xs text-champagne/70">कलात्मक चित्र</p>
         </div>
         <div className="vn-text text-center md:text-left">
           <p className="eyebrow text-rose">शादी का स्थान</p>

@@ -9,7 +9,7 @@
   --color-gold: #b8925a;
   --color-gold-soft: #d8bc86;
   --color-rose: #d4a1a6;
-  --color-rose-deep: #a65e6c;
+  --color-rose-deep: #8e3b52;
   --color-sage: #a3ae8b;
   --color-mehendi: #66763f;
   --color-burgundy: #6e1f33;
@@ -23,6 +23,7 @@
 }
 
 html {
+  color-scheme: only light;
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
   background: #2b1530;
@@ -269,10 +270,13 @@ body.is-locked {
 }
 
 /* pause every loop in a scene that is off-screen */
+/* Off-screen scenes drop their ambient loops entirely (not just paused):
+   no style/paint/layer work for animations nobody can see. */
 .scene-off *,
 .scene-off *::before,
-.scene-off *::after {
-  animation-play-state: paused !important;
+.scene-off *::after,
+.opening-root.is-entering .twinkle {
+  animation: none !important;
 }
 
 .replay-btn {
@@ -284,10 +288,8 @@ body.is-locked {
   font-family: var(--font-serif);
   font-size: 0.85rem;
   color: #fbf5ea;
-  background: rgba(20, 10, 22, 0.42);
-  border: 1px solid rgba(234, 215, 179, 0.35);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
+  background: rgba(30, 14, 32, 0.72);
+  border: 1px solid rgba(234, 215, 179, 0.4);
   transition: opacity 0.6s ease;
 }
 

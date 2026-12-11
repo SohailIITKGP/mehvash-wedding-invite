@@ -5,6 +5,7 @@
  * Elements that loop (sway) sit in an inner <g> so GSAP and CSS never fight
  * over the same transform.
  */
+import { memo } from "react";
 import { archPath, petalRing, r2, sagPoints, seeded } from "@/lib/svg";
 import { JaliPattern } from "../ornaments";
 import HaldiBride from "./HaldiBride";
@@ -79,16 +80,21 @@ function Flower({ x, y, r, c, kind }: { x: number; y: number; r: number; c?: str
   return <use href={`#hd-f${k}`} transform={`translate(${r2(x)} ${r2(y)}) scale(${r2(r / 10)})`} />;
 }
 
-/** A hanging strand of marigolds (genda ladi) with a small tassel of buds. */
+/** A hanging strand of marigolds (genda ladi): beads drawn as round dashes (3 nodes instead of ~15). */
 function Strand({ x, y, len, dl, step = 13, r = 6.4 }: { x: number; y: number; len: number; dl: number; step?: number; r?: number }) {
-  const n = Math.floor(len / step);
+  const n = Math.max(1, Math.floor(len / step));
+  const end = (n - 1) * step + r + 0.02;
+  const dot = (from: number, period: number, color: string, w: number) => (
+    <line x1="0" y1={from} x2="0" y2={end} stroke={color} strokeWidth={w} strokeLinecap="round" strokeDasharray={`0.01 ${period - 0.01}`} />
+  );
   return (
     <g transform={`translate(${x} ${y})`}>
       <g className="strand" style={swayStyle(dl, 4.5 + (n % 3) * 0.6)}>
         <path d={`M0 0 V${n * step}`} stroke="#9C7430" strokeWidth="0.8" />
-        {Array.from({ length: n }).map((_, k) => (
-          <circle key={k} cy={k * step + r} r={k % 4 === 3 ? r * 0.8 : r} fill={k % 4 === 3 ? "#FFF3DA" : k % 2 ? "#F4B63A" : "#E8892A"} />
-        ))}
+        {/* pattern of 4: orange, yellow, orange, cream (smaller) */}
+        {dot(r, step * 2, "#E8892A", r * 2)}
+        {n > 1 && dot(r + step, step * 4, "#F4B63A", r * 2)}
+        {n > 3 && dot(r + step * 3, step * 4, "#FFF3DA", r * 1.6)}
         <circle cy={n * step + r + 6} r={r * 0.55} fill="#F5B79A" />
         <path d={`M0 ${n * step + r + 9} v10`} stroke="#C8A66A" strokeWidth="1.4" />
       </g>
@@ -218,7 +224,7 @@ function Bolster({ x, color }: { x: number; color: string }) {
   );
 }
 
-export default function HaldiWorld() {
+function HaldiWorld() {
   const rnd = seeded(24);
 
   // central arch (frames the bride) and its floral wall
@@ -415,7 +421,7 @@ export default function HaldiWorld() {
       </g>
 
       {/* sunlight: soft beams from the upper left */}
-      <g className="hd-rays" style={{ mixBlendMode: "screen" }}>
+      <g className="hd-rays">
         <circle cx="120" cy="40" r="420" fill="url(#hd-sun)" opacity="0.7" />
         {[
           [-120, 260, 1240, 1520],
@@ -572,3 +578,6 @@ export default function HaldiWorld() {
     </g>
   );
 }
+
+/** Static artwork: never needs to re-render after mount. */
+export default memo(HaldiWorld);

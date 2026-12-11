@@ -83,22 +83,38 @@ export default function Hero({ revealed }: { revealed: boolean }) {
       if (!revealed) return;
       const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
       if (reduce) return;
-      const tl = gsap.timeline({ delay: 0.05 });
-      tl.from(".h-arch", { scale: 1.08, opacity: 0, duration: 2.4, ease: "power2.out", stagger: 0.15 }, 0)
-        .from(".h-strand", { y: -140, opacity: 0, duration: 1.8, ease: "power3.out", stagger: 0.04 }, 0.1)
-        .from(".h-spray", { y: 60, opacity: 0, duration: 1.6, ease: "power3.out", stagger: 0.15 }, 0.4)
-        .from(".h-line", { y: 24, opacity: 0, filter: "blur(6px)", duration: 1.3, ease: "expo.out", stagger: 0.18 }, 0.5)
-        .from(".h-after", { y: 14, opacity: 0, duration: 1, ease: "power2.out", stagger: 0.12 }, 1.6)
-        .from(".h-cue", { y: -10, opacity: 0, duration: 0.9, ease: "power2.out" }, 0.9);
+      // Content first: the names, date and welcome are NEVER hidden. They only
+      // settle with a short lift; ornaments get a quick (~1s) reveal around them.
+      // No blur filters on text (very expensive on Android GPUs).
+      const tl = gsap.timeline();
+      tl.fromTo(".h-text", { y: 10 }, { y: 0, duration: 0.6, ease: "power2.out", clearProps: "transform" }, 0)
+        .from(".h-arch", { scale: 1.04, opacity: 0.35, duration: 1, ease: "power2.out", stagger: 0.08 }, 0)
+        .from(".h-strand", { y: -60, duration: 0.9, ease: "power3.out", stagger: 0.02 }, 0)
+        .from(".h-spray", { y: 40, opacity: 0.4, duration: 0.9, ease: "power3.out" }, 0.1);
     },
     { scope: root, dependencies: [revealed] },
   );
+
+  // ambient loops only run while the hero is actually visible (not under the opening, not scrolled away)
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    let onScreen = true;
+    const sync = () => el.classList.toggle("scene-off", !revealed || !onScreen);
+    const io = new IntersectionObserver(([e]) => {
+      onScreen = e.isIntersecting;
+      sync();
+    });
+    io.observe(el);
+    sync();
+    return () => io.disconnect();
+  }, [revealed]);
 
   const outer = archPath(520, 760, 300, 9);
   const inner = archPath(440, 700, 290, 9);
 
   return (
-    <section ref={root} id="top" className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-ivory paper px-5 pb-32 pt-24 [@media(max-height:620px)]:pb-24 [@media(max-height:620px)]:pt-16">
+    <section ref={root} id="top" className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-ivory paper px-5 pb-32 pt-24 [@media(max-height:800px)]:pb-24 [@media(max-height:800px)]:pt-16">
       {/* warm wash */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,#fff9ef_0%,#fbf5ea_45%,#f1e3cc_100%)]" />
 
@@ -112,7 +128,7 @@ export default function Hero({ revealed }: { revealed: boolean }) {
       {/* hanging strands */}
       <div className="pointer-events-none absolute inset-x-0 top-0 flex justify-center gap-[clamp(14px,4vw,40px)]" aria-hidden="true">
         {Array.from({ length: 11 }).map((_, i) => {
-          const len = 70 + (5 - Math.abs(5 - i)) * 22;
+          const len = 44 + (5 - Math.abs(5 - i)) * 13;
           return (
             <svg key={i} viewBox={`0 0 12 ${len}`} width="12" height={len} className="h-strand overflow-visible">
               <g className="strand" style={{ animationDelay: `${-i * 0.4}s`, transformOrigin: "6px 0" } as CSSProperties}>
@@ -133,11 +149,11 @@ export default function Hero({ revealed }: { revealed: boolean }) {
         <Spray flip />
       </div>
 
-      <div className="relative z-10 flex max-w-xl flex-col items-center text-center">
-        <p className="h-line font-serif text-[1rem] text-rose-deep">दावत-ए-शादी</p>
-        <h1 className="mt-5 [@media(max-height:620px)]:mt-3 flex flex-col items-center font-display leading-[1.05] text-plum" aria-label={wedding.couple}>
-          <span className="h-line block text-[clamp(3rem,13vw,6.2rem)]">{wedding.coupleParts[0]}</span>
-          <span className="h-line my-2 flex items-center gap-3 font-serif text-[clamp(1.15rem,4vw,1.6rem)] text-rose-deep">
+      <div className="h-text relative z-10 flex max-w-xl flex-col items-center rounded-[48px] bg-[radial-gradient(closest-side,rgba(251,245,234,0.92),rgba(251,245,234,0.7)_70%,rgba(251,245,234,0))] px-6 py-4 text-center [@media(max-height:800px)]:py-1">
+        <p className="font-serif text-[1.02rem] text-burgundy">दावत-ए-शादी</p>
+        <h1 className="mt-5 [@media(max-height:800px)]:mt-3 flex flex-col items-center font-display leading-[1.05] text-[#2B1530]" aria-label={wedding.couple}>
+          <span className="block text-[clamp(3rem,13vw,6.2rem)]">{wedding.coupleParts[0]}</span>
+          <span className="my-2 flex items-center gap-3 font-serif text-[clamp(1.15rem,4vw,1.6rem)] text-[#8E3B52]">
             <svg viewBox="-10 -10 20 20" width="12" height="12" aria-hidden="true">
               <path d={petalRing(4, 0, 9, 4)} fill="#B8925A" />
             </svg>
@@ -146,18 +162,18 @@ export default function Hero({ revealed }: { revealed: boolean }) {
               <path d={petalRing(4, 0, 9, 4)} fill="#B8925A" />
             </svg>
           </span>
-          <span className="h-line block text-[clamp(3rem,13vw,6.2rem)]">{wedding.coupleParts[2]}</span>
+          <span className="block text-[clamp(3rem,13vw,6.2rem)]">{wedding.coupleParts[2]}</span>
         </h1>
-        <p className="h-after mt-6 [@media(max-height:620px)]:mt-4 font-serif text-[clamp(0.98rem,3.4vw,1.15rem)] text-ink/60">
+        <p className="mt-6 [@media(max-height:800px)]:mt-4 font-serif text-[clamp(0.98rem,3.4vw,1.15rem)] text-[#4A3440]">
           {wedding.bride.fullName} <span className="text-gold">·</span> {wedding.groom.fullName}
         </p>
-        <div className="h-after mt-5 [@media(max-height:620px)]:mt-3 flex items-center gap-3 text-gold" aria-hidden="true">
+        <div className="mt-5 [@media(max-height:800px)]:mt-3 flex items-center gap-3 text-gold" aria-hidden="true">
           <span className="h-px w-14 bg-gradient-to-r from-transparent to-gold" />
           <span className="h-1.5 w-1.5 rotate-45 bg-gold" />
           <span className="h-px w-14 bg-gradient-to-l from-transparent to-gold" />
         </div>
-        <p className="h-after mt-5 [@media(max-height:620px)]:mt-3 font-serif text-[clamp(1.15rem,4vw,1.5rem)] text-plum">{wedding.weddingDay}</p>
-        <p className="h-after mt-2 max-w-[26ch] font-serif text-[clamp(1rem,3.4vw,1.2rem)] leading-relaxed text-ink/70">
+        <p className="mt-5 [@media(max-height:800px)]:mt-3 font-serif text-[clamp(1.15rem,4vw,1.5rem)] text-[#2B1530]">{wedding.weddingDay}</p>
+        <p className="mt-2 max-w-[26ch] font-serif text-[clamp(1rem,3.4vw,1.2rem)] leading-relaxed text-[#4A3440]">
           हमारी खुशियों में आपका दिल से स्वागत है।
         </p>
       </div>

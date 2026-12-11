@@ -21,20 +21,29 @@ type BuildArgs = {
  *  - Continuous CSS loops inside the scene are paused while it is off-screen
  *    (`.scene-off` class) to save battery on phones.
  *  - Reduced-motion users get the final composition immediately.
+ *  - Essential text is never hidden by a scene: builds only move text slightly;
+ *    illustrations and ornaments are what fade and play.
  */
 export function useScene(
   root: RefObject<HTMLElement | null>,
   build: (a: BuildArgs) => void | (() => void),
-  { threshold = 0.3 }: { threshold?: number } = {},
+  { threshold = 0.3, track = false, ready = true }: { threshold?: number; track?: boolean; ready?: boolean } = {},
 ) {
   const tlRef = useRef<gsap.core.Timeline | null>(null);
-  const [state, setState] = useState<SceneState>("idle");
+  const [state, setStateRaw] = useState<SceneState>("idle");
+  // Re-rendering a component that holds a large SVG scene is costly on phones,
+  // so the play state is only tracked (and re-renders) when a caller needs it.
+  const trackRef = useRef(track);
+  trackRef.current = track;
+  const setState = useCallback((s: SceneState) => {
+    if (trackRef.current) setStateRaw(s);
+  }, []);
   const buildRef = useRef(build);
   buildRef.current = build;
 
   useEffect(() => {
     const el = root.current;
-    if (!el) return;
+    if (!el || !ready) return; // the scene's artwork has not been mounted yet
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     let extraCleanup: void | (() => void);
     let started = false;
@@ -45,10 +54,10 @@ export function useScene(
       tlRef.current = tl;
     }, el);
 
-    const start = () => {
+    const start = (finished = false) => {
       if (started || !tlRef.current) return;
       started = true;
-      if (reduce) {
+      if (reduce || finished) {
         tlRef.current.progress(1).pause();
         setState("done");
       } else {
@@ -64,11 +73,14 @@ export function useScene(
           el.classList.toggle("scene-off", !e.isIntersecting);
           const vh = window.innerHeight || 1;
           const visiblePx = e.intersectionRect.height;
-          // start when a good part of the scene (or of the screen) is filled by it
-          if (e.isIntersecting && (e.intersectionRatio >= threshold || visiblePx >= vh * 0.55)) start();
+          // start as soon as the scene meaningfully fills the screen (small phones
+          // reach a % threshold late on tall sections, so a pixel rule also applies)
+          if (e.isIntersecting && (e.intersectionRatio >= threshold || visiblePx >= vh * 0.32)) start();
+          // scrolled past without ever settling in view (fast flick): show the finished frame
+          else if (!e.isIntersecting && e.boundingClientRect.bottom < 0) start(true);
         }
       },
-      { threshold: [0, 0.1, 0.2, threshold, 0.5, 0.75] },
+      { threshold: [0, 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, threshold, 0.4, 0.5, 0.75] },
     );
     io.observe(el);
 
@@ -78,7 +90,7 @@ export function useScene(
       ctx.revert();
       tlRef.current = null;
     };
-  }, [root, threshold]);
+  }, [root, threshold, ready]);
 
   const replay = useCallback(() => {
     const tl = tlRef.current;

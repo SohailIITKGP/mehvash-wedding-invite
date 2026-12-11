@@ -161,3 +161,17 @@ public/
 scripts/
   compose-music.py         theme generator
 ```
+
+## Mobile fix (Mehwash-Monu-Wedding-Mobile-Fixed)
+
+- `color-scheme: only light` (CSS + viewport meta) stops Android Chrome/Samsung auto-dark from dimming the ivory design.
+- Content-first motion: headings/names never animate from opacity 0 or blur; only a small lift.
+- Opening entrance shortened to ~1.75s after "आगे देखें"; still replays on every reload.
+- Heavy section art mounts only when near the viewport (smaller HTML, no tap stall).
+- Contacts redesigned: ivory cards, burgundy "कॉल करें" (tel:) and green WhatsApp (wa.me) buttons, 48px targets.
+- Footer: "Developed by Konnsept LLP" (plain text), 82786 37608 and a "WhatsApp करें" button.
+- Mobile nav has a solid ivory background with a soft border.
+
+Tested in headless Chromium at 320–1440 widths; not tested on a real phone. Forced dark mode was emulated in Chromium only.
+
+Deploy: push to GitHub → import in Vercel (framework: Next.js) → Deploy. No env vars needed.

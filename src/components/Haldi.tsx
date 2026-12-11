@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { useScene } from "@/lib/useScene";
+import { useNear } from "@/lib/useNear";
 import { applyCam, type Cam } from "@/lib/camera";
 import { petalRing } from "@/lib/svg";
 import { wedding } from "@/lib/wedding";
@@ -22,6 +23,7 @@ export default function Haldi() {
   const root = useRef<HTMLElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const cam = useRef<Cam>({ ...SHOTS.wide.settle });
+  const near = useNear(root);
 
   // keep the frame tall enough on very wide screens, without limiting the opening close-up
   const apply = () => applyCam(svg.current, cam.current, cam.current.W * 0.56);
@@ -52,7 +54,7 @@ export default function Haldi() {
       gsap.set(q(".hd-props, .hd-plant"), { y: 40, opacity: 0 });
       gsap.set(q(".hd-bride"), { y: 26, opacity: 0 });
       gsap.set(q(".hd-fg"), { y: 120 });
-      gsap.set(q(".hd-line"), { autoAlpha: 0, y: 16 });
+      gsap.set(q(".hd-line"), { y: 10 });
 
       // 1 — courtyard reveal: the sun comes up over the arcade, the camera drifts back
       tl.to(q(".hd-dim"), { opacity: 0, duration: 2.4, ease: "sine.inOut" }, 0)
@@ -72,9 +74,9 @@ export default function Haldi() {
         .to(q(".hd-bride"), { y: 0, opacity: 1, duration: 1.8, ease: "power3.out" }, 3.4);
       // 4 — final composition and the details
       tl.to(cam.current, shot(S.settle, 2.6, "sine.inOut"), 4.6)
-        .to(q(".hd-line"), { autoAlpha: 1, y: 0, duration: 1, ease: "power3.out", stagger: 0.15 }, 5.0);
+        .to(q(".hd-line"), { y: 0, duration: 0.6, ease: "power2.out", stagger: 0.05 }, 0);
     },
-    { threshold: 0.35 },
+    { threshold: 0.25, track: true, ready: near },
   );
 
   return (
@@ -94,7 +96,7 @@ export default function Haldi() {
           role="img"
           aria-label="हल्दी का आँगन: धूप में सजी महराबें, गेंदे के फूलों की लड़ियाँ, हल्दी के पीले पर्दे और पीतल के कटोरे; बीच में पीले लिबास में दुल्हन का कलात्मक चित्र"
         >
-          <HaldiWorld />
+          {near && <HaldiWorld />}
         </svg>
         <Petals count={9} colors={["#F4B63A", "#E8892A", "#FFF3DA", "#F5B79A"]} seed={24} />
         {/* edges melt into the section so the frame never looks boxed in */}

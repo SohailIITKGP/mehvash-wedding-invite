@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { MusicProvider, MusicToggle } from "./Music";
+import { RevealedCtx } from "@/lib/useNear";
 import Opening from "./Opening";
 import Nav from "./Nav";
 import Hero from "./Hero";
@@ -13,6 +14,22 @@ import Nikah from "./Nikah";
 import Venue from "./Venue";
 import Family from "./Family";
 import Finale from "./Finale";
+
+/** Everything below the hero. Memoized: revealing the site must not re-render these heavy scenes. */
+const Story = memo(function Story() {
+  return (
+    <>
+      <BrideCelebration />
+      <Haldi />
+      <Mehendi />
+      <Events />
+      <Nikah />
+      <Venue />
+      <Family />
+      <Finale />
+    </>
+  );
+});
 
 export default function WeddingExperience() {
   const [revealed, setRevealed] = useState(false);
@@ -36,14 +53,9 @@ export default function WeddingExperience() {
       <Nav visible={revealed} />
       <main>
         <Hero revealed={revealed} />
-        <BrideCelebration />
-        <Haldi />
-        <Mehendi />
-        <Events />
-        <Nikah />
-        <Venue />
-        <Family />
-        <Finale />
+        <RevealedCtx.Provider value={revealed}>
+          <Story />
+        </RevealedCtx.Provider>
       </main>
       <MusicToggle visible={revealed} />
     </MusicProvider>

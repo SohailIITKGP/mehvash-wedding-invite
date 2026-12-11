@@ -5,7 +5,7 @@
  * seated around. World units: x 0 → 1600, floor front edge ≈ y 1080.
  * The ceremony is shown in progress only — nothing implies it has concluded.
  */
-import type { CSSProperties } from "react";
+import { memo, type CSSProperties } from "react";
 import Figure, { FigureDefs, type FigureSpec } from "../figures/Figure";
 import { archPath, petalRing, sagPoints, seeded } from "@/lib/svg";
 
@@ -146,7 +146,7 @@ function FlowerWall() {
   );
 }
 
-export default function NikahWorld() {
+function NikahWorld() {
   const rnd = seeded(27128);
   const dust = Array.from({ length: 30 }, () => [rnd() * 1600, 100 + rnd() * 700, 1 + rnd() * 2]);
   return (
@@ -289,3 +289,6 @@ export default function NikahWorld() {
     </>
   );
 }
+
+/** Static artwork: never needs to re-render after mount. */
+export default memo(NikahWorld);

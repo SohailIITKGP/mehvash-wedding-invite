@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { useScene } from "@/lib/useScene";
+import { useNear } from "@/lib/useNear";
 import { applyCam, type Cam } from "@/lib/camera";
 import { wedding } from "@/lib/wedding";
 import NikahWorld from "./nikah/NikahWorld";
@@ -64,6 +65,7 @@ export default function Nikah() {
   const root = useRef<HTMLElement>(null);
   const svg = useRef<SVGSVGElement>(null);
   const cam = useRef<Cam>({ ...SHOTS.wide.rite });
+  const near = useNear(root);
 
   const apply = () => applyCam(svg.current, cam.current);
   useEffect(() => {
@@ -85,7 +87,7 @@ export default function Nikah() {
       gsap.set(q(".nk-fam"), { autoAlpha: 0 });
       gsap.set(q(".nk-glow"), { opacity: 0.1 });
       gsap.set(q(".nk-cutaway"), { autoAlpha: 0, y: 24, scale: 0.97 });
-      gsap.set(q(".nk-line"), { autoAlpha: 0, y: 16 });
+      gsap.set(q(".nk-line"), { y: 10 });
 
       // 1 — venue reveal: from the chandelier and flowers, the hall opens up
       tl.to(q(".nk-glow"), { opacity: 0.5, duration: 1.6, stagger: 0.2 }, 0.1);
@@ -97,9 +99,9 @@ export default function Nikah() {
       tl.to(cam.current, shot(S.rite, 3.0, "sine.inOut"), 4.3);
       // 4 — the bride, in her own room, and the details
       tl.to(q(".nk-cutaway"), { autoAlpha: 1, y: 0, scale: 1, duration: 1.2, ease: "power3.out" }, 6.2);
-      tl.to(q(".nk-line"), { autoAlpha: 1, y: 0, duration: 0.9, ease: "power3.out", stagger: 0.16 }, 6.5);
+      tl.to(q(".nk-line"), { y: 0, duration: 0.6, ease: "power2.out", stagger: 0.05 }, 0);
     },
-    { threshold: 0.35 },
+    { threshold: 0.25, track: true, ready: near },
   );
 
   return (
@@ -114,7 +116,7 @@ export default function Nikah() {
           role="img"
           aria-label="निकाह का हॉल: फूलों की सजावट, झूमर, कालीन; दूल्हा क़ाज़ी साहब और दो गवाहों के साथ बैठे हैं, आस-पास परिवार और मेहमान"
         >
-          <NikahWorld />
+          {near && <NikahWorld />}
         </svg>
         {/* gentle vignette: draws the eye to the ceremony */}
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_45%,transparent_55%,rgba(110,31,51,0.18)_100%)]" />
@@ -126,7 +128,7 @@ export default function Nikah() {
 
       <div className="mx-auto mt-6 grid max-w-5xl grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] items-center gap-5 px-5 md:mt-10 md:grid-cols-[260px_1fr] md:gap-12">
         <div className="nk-cutaway mx-auto aspect-[3/4] w-full max-w-[260px]">
-          <BrideCutaway />
+          {near && <BrideCutaway />}
         </div>
         <div className="text-left">
           <h2 className="nk-line font-display text-[clamp(2.6rem,9vw,4.4rem)] leading-[1.1] text-burgundy">निकाह</h2>

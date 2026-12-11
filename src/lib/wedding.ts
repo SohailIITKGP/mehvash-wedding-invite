@@ -112,6 +112,9 @@ export const wedding = {
 
   contacts: ["8233146305", "9214911858", "8078678324"],
 
+  /** Website developer — shown only in the footer, separate from the family contacts. */
+  developer: { name: "Konnsept LLP", phone: "8278637608", whatsapp: "https://wa.me/918278637608" },
+
   events: EVENTS,
 
   site: {

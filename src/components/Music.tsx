@@ -150,7 +150,7 @@ export function MusicToggle({ visible }: { visible: boolean }) {
       aria-pressed={playing}
       aria-label={playing ? "संगीत बंद करें" : "संगीत चलाएँ"}
       title={playing ? "संगीत बंद करें" : "संगीत चलाएँ"}
-      className={`fixed z-50 grid h-12 w-12 place-items-center sm:h-14 sm:w-14 rounded-full border border-gold/60 bg-plum/75 shadow-[0_8px_30px_-8px_rgba(0,0,0,0.6)] backdrop-blur-md transition-all duration-700 ${
+      className={`fixed z-50 grid h-12 w-12 place-items-center sm:h-14 sm:w-14 rounded-full border border-gold/60 bg-plum/90 shadow-[0_8px_30px_-8px_rgba(0,0,0,0.6)] transition-all duration-700 ${
         visible ? "opacity-100 translate-y-0" : "pointer-events-none opacity-0 translate-y-4"
       }`}
       style={{ right: "max(1rem, env(safe-area-inset-right))", bottom: "max(1rem, env(safe-area-inset-bottom))" }}

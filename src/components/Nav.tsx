@@ -75,18 +75,24 @@ export default function Nav({ visible }: { visible: boolean }) {
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-[transform,opacity,background-color,box-shadow] duration-500 ${
           show ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-full opacity-0"
-        } ${solid ? "bg-[#fbf5ea]/85 shadow-[0_10px_30px_-22px_rgba(43,21,48,0.55)] backdrop-blur-md" : "bg-transparent"}`}
+        } ${
+          // phones/tablets: always a solid ivory bar (legible over any decoration, no costly backdrop blur);
+          // large screens: transparent over the hero, solid once scrolled
+          solid
+            ? "border-b border-[#d8bc86]/50 bg-[#fbf5ea]/[0.97] shadow-[0_8px_24px_-18px_rgba(43,21,48,0.5)]"
+            : "border-b border-[#d8bc86]/50 bg-[#fbf5ea]/[0.97] shadow-[0_8px_24px_-18px_rgba(43,21,48,0.5)] lg:border-transparent lg:bg-transparent lg:shadow-none"
+        }`}
         style={{ paddingTop: "env(safe-area-inset-top)" }}
       >
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
           <a href="#top" className="flex items-center gap-2.5" aria-label={`${wedding.couple} — ऊपर जाएँ`}>
-            <span className="grid h-10 w-10 shrink-0 place-items-center whitespace-nowrap rounded-full border border-gold/60 bg-ivory/70 font-display text-[0.78rem] leading-none text-plum">
+            <span className="grid h-10 w-10 shrink-0 place-items-center whitespace-nowrap rounded-full border border-gold/70 bg-[#fffaf1] font-display text-[0.78rem] leading-none text-plum">
               <span>
                 म<span className="text-gold">·</span>म
               </span>
             </span>
-            <span className="font-display text-[1rem] text-plum">
-              मेहवश <span className="font-serif text-[0.85rem] text-rose-deep">हमराह</span> मोनू
+            <span className="whitespace-nowrap font-display text-[1rem] text-[#2B1530]">
+              मेहवश <span className="font-serif text-[0.85rem] text-[#8E3B52]">हमराह</span> मोनू
             </span>
           </a>
           <nav className="hidden items-center gap-1 lg:flex" aria-label="मुख्य">
@@ -97,7 +103,7 @@ export default function Nav({ visible }: { visible: boolean }) {
                   key={l.id}
                   href={`#${l.id}`}
                   aria-current={on ? "true" : undefined}
-                  className={`relative rounded-full px-3 py-1.5 font-serif text-[0.95rem] transition-colors ${on ? "text-burgundy" : "text-plum/70 hover:text-plum"}`}
+                  className={`relative rounded-full px-3 py-1.5 font-serif text-[0.95rem] transition-colors ${on ? "text-burgundy" : "text-plum/85 hover:text-plum"}`}
                 >
                   {l.label}
                   <span className={`absolute inset-x-3 -bottom-0.5 h-px origin-center bg-gold transition-transform duration-500 ${on ? "scale-x-100" : "scale-x-0"}`} />
@@ -108,7 +114,7 @@ export default function Nav({ visible }: { visible: boolean }) {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="grid h-11 w-11 place-items-center rounded-full border border-gold/50 bg-ivory/80 shadow-sm lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-gold/60 bg-[#fffaf1] shadow-sm lg:hidden"
             aria-label="मेन्यू खोलें"
             aria-expanded={open}
           >
@@ -130,7 +136,7 @@ export default function Nav({ visible }: { visible: boolean }) {
         style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <div className="flex h-14 items-center justify-between px-4">
-          <span className="font-display text-[1rem] text-plum">{wedding.couple}</span>
+          <span className="whitespace-nowrap font-display text-[1rem] text-[#2B1530]">{wedding.couple}</span>
           <button type="button" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="grid h-11 w-11 place-items-center rounded-full border border-gold/50" aria-label="मेन्यू बंद करें">
             <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
               <path d="M6 6l12 12M18 6 6 18" stroke="#2b1530" strokeWidth="1.6" strokeLinecap="round" />

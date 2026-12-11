@@ -3,6 +3,7 @@
 import { useMemo, useRef } from "react";
 import gsap from "gsap";
 import { useScene } from "@/lib/useScene";
+import { useNear } from "@/lib/useNear";
 import { petal, r2 } from "@/lib/svg";
 import { Petals, paisleyPath } from "./ornaments";
 import { wedding } from "@/lib/wedding";
@@ -227,12 +228,13 @@ export default function Mehendi() {
   const root = useRef<HTMLElement>(null);
   const { strokes, dots, fills } = useMemo(buildMandala, []);
   const ev = wedding.events.find((e) => e.id === "mehendi")!;
+  const near = useNear(root);
 
   useScene(
     root,
     ({ tl, q }) => {
       gsap.set(q(".mh-vine"), { strokeDasharray: 1, strokeDashoffset: 1 });
-      gsap.set(q(".mh-title, .mh-meta"), { opacity: 0, y: 18 });
+      gsap.set(q(".mh-title, .mh-meta"), { y: 10 });
       gsap.set(q(".mh-f"), { opacity: 0 });
       gsap.set(q(".mh-disc"), { scale: 0.9, opacity: 0 });
       gsap.set(q(".mh-drape"), { yPercent: -18, opacity: 0 });
@@ -253,10 +255,10 @@ export default function Mehendi() {
       }
       tl.to(q(".mh-vine"), { strokeDashoffset: 0, duration: 2.6, ease: "power1.inOut" }, 1.2)
         .fromTo(q(".mh-art"), { rotate: -8 }, { rotate: 0, duration: 5, ease: "power2.out" }, 0.6)
-        .to(q(".mh-title"), { opacity: 1, y: 0, duration: 1.1, ease: "power3.out" }, 4.2)
-        .to(q(".mh-meta"), { opacity: 1, y: 0, duration: 0.9, stagger: 0.2, ease: "power3.out" }, 4.6);
+        .to(q(".mh-title"), { y: 0, duration: 0.6, ease: "power2.out" }, 0)
+        .to(q(".mh-meta"), { y: 0, duration: 0.6, stagger: 0.05, ease: "power2.out" }, 0.05);
     },
-    { threshold: 0.35 },
+    { threshold: 0.25, ready: near },
   );
 
   return (
@@ -285,6 +287,8 @@ export default function Mehendi() {
             }}
           />
           <svg viewBox="-6 -6 412 412" className="mh-art absolute inset-[3%] h-[94%] w-[94%]" role="img" aria-label="मेहंदी की नक्काशी">
+            {near && (
+              <>
             <g fill="none" stroke="#7A3417" strokeLinecap="round" strokeLinejoin="round">
               {strokes.map((s, i) => (
                 <path key={i} className={`mh-stroke mh-s${s.stage} draw`} pathLength={1} d={s.d} transform={s.t} strokeWidth={s.w ?? 1.3} />
@@ -300,6 +304,8 @@ export default function Mehendi() {
                 <circle key={i} className={`mh-d${d.stage}`} cx={r2(d.x)} cy={r2(d.y)} r={d.r} />
               ))}
             </g>
+              </>
+            )}
           </svg>
         </div>
         <div className="mt-8 text-center">
