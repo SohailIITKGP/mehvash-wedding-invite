@@ -6,6 +6,7 @@ import { useMusic } from "./Music";
 import { applyCam, type Cam } from "@/lib/camera";
 import { archPath, sagPoints, seeded } from "@/lib/svg";
 import { wedding } from "@/lib/wedding";
+import { TypewriterText, useTypewriterPair } from "./TypewriterText";
 
 /* World: 1000 wide; the venue entrance stands on y = 1000. */
 const ARCH = { x: 320, w: 360, top: 250, spring: 520 };
@@ -213,6 +214,7 @@ export default function Opening({ onDone }: { onDone: () => void }) {
   const cam = useRef<Cam>({ ...REST });
   const [busy, setBusy] = useState(false);
   const { start } = useMusic();
+  useTypewriterPair(root, ".op-title .typewriter-first .typewriter-char", ".op-title .typewriter-second .typewriter-char");
 
   // landscape screens keep the whole entrance (and room for the title) in frame
   const apply = () => applyCam(svg.current, cam.current, 1150 * (cam.current.W / REST.W));
@@ -278,14 +280,14 @@ export default function Opening({ onDone }: { onDone: () => void }) {
       <div className="op-text absolute inset-x-0 top-0 flex justify-center px-4 pt-[max(1.7rem,4svh)] text-center [@media(max-height:620px)]:pt-3">
         <div className="flex max-w-3xl flex-col items-center rounded-[2rem] border border-[#d8bc86]/70 bg-[#fbf5ea]/90 px-6 py-4 shadow-[0_20px_50px_-25px_rgba(15,7,20,0.8)] [@media(max-height:620px)]:py-2">
         <p className="font-serif text-[0.95rem] text-burgundy">जश्न-ए-शादी</p>
-        <h1 className="mt-2 [@media(max-height:620px)]:mt-0 flex flex-col items-center font-display leading-[1.08] md:flex-row md:items-center md:gap-5" aria-label={wedding.couple}>
-          <span className="gold-text gold-shine text-[clamp(2.6rem,10vw,4.6rem)] [@media(max-height:620px)]:text-[2.2rem]">{wedding.coupleParts[0]}</span>
+        <h1 className="op-title mt-2 [@media(max-height:620px)]:mt-0 flex flex-col items-center font-display leading-[1.08] md:flex-row md:items-center md:gap-5" aria-label={wedding.couple}>
+          <span className="gold-text gold-shine text-[clamp(2.6rem,10vw,4.6rem)] [@media(max-height:620px)]:text-[2.2rem]"><TypewriterText className="typewriter-first" text={wedding.coupleParts[0]} /></span>
           <span className="my-1 flex items-center gap-3 font-serif text-[clamp(1.05rem,3.6vw,1.35rem)] text-burgundy md:my-0 md:pt-3">
             <span className="h-px w-8 bg-gradient-to-r from-transparent to-gold" />
-            {wedding.coupleParts[1]}
+            <TypewriterText text={wedding.coupleParts[1]} />
             <span className="h-px w-8 bg-gradient-to-l from-transparent to-gold" />
           </span>
-          <span className="gold-text gold-shine text-[clamp(2.6rem,10vw,4.6rem)] [@media(max-height:620px)]:text-[2.2rem]">{wedding.coupleParts[2]}</span>
+          <span className="gold-text gold-shine text-[clamp(2.6rem,10vw,4.6rem)] [@media(max-height:620px)]:text-[2.2rem]"><TypewriterText className="typewriter-second" text={wedding.coupleParts[2]} /></span>
         </h1>
         <p className="mt-2 font-serif text-[clamp(1.05rem,3.6vw,1.3rem)] text-ink/80 [@media(max-height:620px)]:mt-0">{wedding.weddingDateShort}</p>
         </div>

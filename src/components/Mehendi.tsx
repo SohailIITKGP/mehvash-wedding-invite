@@ -7,6 +7,7 @@ import { useNear } from "@/lib/useNear";
 import { petal, r2 } from "@/lib/svg";
 import { Petals, paisleyPath } from "./ornaments";
 import { wedding } from "@/lib/wedding";
+import { TypewriterText, typewriterChars } from "./TypewriterText";
 
 
 type Stroke = { d: string; t?: string; w?: number; stage: number };
@@ -235,6 +236,7 @@ export default function Mehendi() {
     ({ tl, q }) => {
       gsap.set(q(".mh-vine"), { strokeDasharray: 1, strokeDashoffset: 1 });
       gsap.set(q(".mh-title, .mh-meta"), { y: 10 });
+      typewriterChars(tl, q(".mh-title .typewriter-char"), 0, 0.12);
       gsap.set(q(".mh-f"), { opacity: 0 });
       gsap.set(q(".mh-disc"), { scale: 0.9, opacity: 0 });
       gsap.set(q(".mh-drape"), { yPercent: -18, opacity: 0 });
@@ -309,7 +311,7 @@ export default function Mehendi() {
           </svg>
         </div>
         <div className="mt-8 text-center">
-          <h2 className="mh-title font-display text-[clamp(2.8rem,11vw,4.6rem)] leading-[1.15] text-[#4E5C30]">मेहंदी</h2>
+          <h2 className="mh-title font-display text-[clamp(2.8rem,11vw,4.6rem)] leading-[1.15] text-[#4E5C30]"><TypewriterText text="मेहंदी" /></h2>
           <p className="mh-meta mt-2 font-serif text-[clamp(1.15rem,4.4vw,1.5rem)] text-ink">{ev.date}</p>
           <p className="mh-meta mt-1 font-serif text-[clamp(1.02rem,4vw,1.25rem)] text-[#7E5A2E]">
             {ev.day} | {ev.time}

@@ -83,17 +83,17 @@ export default function Finale() {
 
       <div className="relative z-10 flex flex-1 flex-col items-center justify-center px-6 pb-12 pt-44 text-center">
         <div className="pointer-events-none absolute inset-0 -z-10" style={{ background: "radial-gradient(50% 45% at 50% 50%, rgba(26,12,30,0.6), transparent 75%)" }} aria-hidden="true" />
-        <h2 className="fn-in flex flex-col items-center font-display leading-[1.06]" aria-label={wedding.couple}>
+        <h2 className="fn-in fn-title flex flex-col items-center font-display leading-[1.06]" aria-label={wedding.couple}>
           <span className="gold-text gold-shine text-[clamp(2.8rem,12vw,5.8rem)]">{wedding.coupleParts[0]}</span>
           <span className="my-1 font-serif text-[clamp(1.1rem,4vw,1.6rem)] text-rose">{wedding.coupleParts[1]}</span>
           <span className="gold-text gold-shine text-[clamp(2.8rem,12vw,5.8rem)]">{wedding.coupleParts[2]}</span>
         </h2>
         <p className="fn-in mt-1 font-serif text-[clamp(1.2rem,5vw,1.6rem)] text-champagne">{wedding.weddingDateShort}</p>
         <Countdown className="fn-in mt-9" />
-        <p className="fn-in mx-auto mt-9 max-w-md font-serif text-[clamp(1.1rem,4.6vw,1.35rem)] leading-relaxed text-ivory [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
-          हमारी खुशियों में शामिल होने के लिए आपका दिल से स्वागत है।
+        <p className="fn-in fn-welcome mx-auto mt-9 max-w-md font-serif text-[clamp(1.1rem,4.6vw,1.35rem)] leading-relaxed text-ivory [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
+          बेलिम ख़ानदान आपका तहे दिल से स्वागत करता है।
         </p>
-        <p className="fn-in mt-6 font-display text-[clamp(1.6rem,7vw,2.4rem)] leading-[1.4] text-[#E8B4BE] [text-shadow:0_2px_14px_rgba(0,0,0,0.85)]">आपकी आमद का इंतज़ार रहेगा।</p>
+        <p className="fn-in fn-invite mt-6 font-display text-[clamp(1.6rem,7vw,2.4rem)] leading-[1.4] text-[#E8B4BE] [text-shadow:0_2px_14px_rgba(0,0,0,0.85)]">बेलिम ख़ानदान की ओर से आप सपरिवार आमंत्रित हैं।</p>
         <div className="fn-in mt-10 flex w-full max-w-md justify-center">
           <ShareButton />
         </div>
@@ -115,8 +115,6 @@ export default function Finale() {
         className="relative z-10 bg-gradient-to-t from-[#1a0c1e]/90 via-[#1a0c1e]/65 to-transparent px-6 pt-14 text-center"
         style={{ paddingBottom: "max(5.25rem, calc(env(safe-area-inset-bottom) + 4.5rem))" }}
       >
-        <p className="font-serif text-[0.98rem] text-[#F4E9D6]/90">मेहवश के परिवार की ओर से, प्यार के साथ</p>
-        <div className="mx-auto mt-5 h-px w-16 bg-gradient-to-r from-transparent via-gold/40 to-transparent" aria-hidden="true" />
         {/* developer credit + contact (secondary; the company name itself is plain text) */}
         <div className="mt-4 flex items-center justify-center gap-3">
           <p className="font-latin text-[0.95rem] tracking-[0.06em] text-[#EAD7B3]/85">Developed by Konnsept LLP</p>

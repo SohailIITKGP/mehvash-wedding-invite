@@ -10,6 +10,7 @@ import { wedding } from "@/lib/wedding";
 import HaldiWorld from "./haldi/HaldiWorld";
 import ReplayButton from "./ReplayButton";
 import { Petals } from "./ornaments";
+import { TypewriterText, typewriterChars } from "./TypewriterText";
 
 /** Camera shots (centre x, visible width, bottom edge) in HaldiWorld units. */
 const SHOTS = {
@@ -55,6 +56,7 @@ export default function Haldi() {
       gsap.set(q(".hd-bride"), { y: 26, opacity: 0 });
       gsap.set(q(".hd-fg"), { y: 120 });
       gsap.set(q(".hd-line"), { y: 10 });
+      typewriterChars(tl, q(".hd-title .typewriter-char"), 0, 0.12);
 
       // 1 — courtyard reveal: the sun comes up over the arcade, the camera drifts back
       tl.to(q(".hd-dim"), { opacity: 0, duration: 1.5, ease: "sine.inOut" }, 0)
@@ -116,7 +118,7 @@ export default function Haldi() {
           </svg>
           <span className="h-px w-14 bg-gradient-to-l from-transparent to-[#C9962B]" />
         </div>
-        <h2 className="hd-line mt-3 font-display text-[clamp(2.8rem,11vw,4.6rem)] leading-[1.15] text-[#8A5A12]">हल्दी</h2>
+        <h2 className="hd-line hd-title mt-3 font-display text-[clamp(2.8rem,11vw,4.6rem)] leading-[1.15] text-[#8A5A12]"><TypewriterText text="हल्दी" /></h2>
         <p className="hd-line mt-2 font-serif text-[clamp(1.15rem,4.4vw,1.5rem)] text-ink">
           {haldi.date} <span className="px-1 text-[#C9962B]">|</span> {haldi.day}
         </p>

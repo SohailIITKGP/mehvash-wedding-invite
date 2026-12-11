@@ -131,8 +131,8 @@ export default function Nikah() {
           {near && <BrideCutaway />}
         </div>
         <div className="text-left">
-          <h2 className="nk-line font-display text-[clamp(2.6rem,9vw,4.4rem)] leading-[1.1] text-burgundy">निकाह</h2>
-          <p className="nk-line mt-2 font-display text-[clamp(1.25rem,4.2vw,1.9rem)] text-plum" aria-label={wedding.couple}>
+          <h2 className="nk-line nk-title font-display text-[clamp(2.6rem,9vw,4.4rem)] leading-[1.1] text-burgundy">निकाह</h2>
+          <p className="nk-line nk-couple mt-2 font-display text-[clamp(1.25rem,4.2vw,1.9rem)] text-plum" aria-label={wedding.couple}>
             {wedding.coupleParts[0]} <span className="font-serif text-[0.8em] text-rose-deep">{wedding.coupleParts[1]}</span> {wedding.coupleParts[2]}
           </p>
           <div className="nk-line mt-4 h-px w-24 bg-gradient-to-r from-gold to-transparent" />

@@ -21,7 +21,7 @@ to Vercel as is.
 - **Baraat removed completely.** The scene, its characters, the dhol audio layer and the nav link are gone.
 - **Venue.** There is exactly **one** Maps button on the whole site, “लोकेशन देखें”, and it points to the exact venue coordinates. “रास्ता देखें” was removed. The timeline shows the Daawat venue as plain text.
 - **Calendar removed.** The button, the `.ics` route and its code are gone. The countdown and the share button remain.
-- **Footer.** It reads “मेहवश के परिवार की ओर से, प्यार के साथ”, followed by plain-text “Developed by Konnsept LLP” and an adjacent WhatsApp icon button (no phone number).
+- **Footer.** It shows plain-text “Developed by Konnsept LLP” and an adjacent WhatsApp icon button (no phone number).
 - **Kept as before:**
   - the cinematic opening (it plays on every load and has only “आगे देखें”);
   - the hero with its scroll cue;
@@ -165,10 +165,10 @@ scripts/
 ## Mobile fix (Mehwash-Monu-Wedding-Mobile-Fixed)
 
 - `color-scheme: only light` (CSS + viewport meta) stops Android Chrome/Samsung auto-dark from dimming the ivory design.
-- Content-first motion: headings/names never animate from opacity 0 or blur; only a small lift.
+- Content-first motion: section content settles on entry; couple names alternate slowly while visible, and the Belim welcome line types continuously. Nikah and the closing section use static text.
 - Opening entrance shortened to ~1.3s after "आगे देखें"; still replays on every reload.
 - Heavy section art mounts only when near the viewport (smaller HTML, no tap stall).
-- Contacts redesigned: ivory cards, burgundy "कॉल करें" (tel:) and green WhatsApp (wa.me) buttons, 48px targets.
+- Contacts use transparent gold-edged rows with matching burgundy call and green WhatsApp actions; no white cards.
 - Footer: "Developed by Konnsept LLP" (plain text) with an adjacent WhatsApp icon button and no phone number.
 - Mobile nav has a solid ivory background with a soft border.
 

@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "hi_IN",
     title: "मेहवश हमराह मोनू",
-    description: "रविवार, 27 दिसंबर 2026 · बीकानेर — हमारी खुशियों में आपका दिल से स्वागत है।",
+    description: "रविवार, 27 दिसंबर 2026 · बीकानेर — बेलिम ख़ानदान आपका तहे दिल से स्वागत करता है।",
     images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "मेहवश हमराह मोनू" }],
   },
   twitter: {

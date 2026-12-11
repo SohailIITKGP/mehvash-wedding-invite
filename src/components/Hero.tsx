@@ -5,6 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { archPath, petalRing } from "@/lib/svg";
 import { wedding } from "@/lib/wedding";
+import { TypewriterText, useTypewriterLoop, useTypewriterPair } from "./TypewriterText";
 
 gsap.registerPlugin(useGSAP);
 
@@ -77,6 +78,9 @@ function ScrollCue({ show }: { show: boolean }) {
 
 export default function Hero({ revealed }: { revealed: boolean }) {
   const root = useRef<HTMLElement>(null);
+  const welcome = useRef<HTMLParagraphElement>(null);
+  useTypewriterPair(root, ".h-title .typewriter-first .typewriter-char", ".h-title .typewriter-second .typewriter-char", revealed, 1.4);
+  useTypewriterLoop(welcome, ".typewriter-char", revealed, 1.4);
 
   useGSAP(
     () => {
@@ -151,18 +155,18 @@ export default function Hero({ revealed }: { revealed: boolean }) {
 
       <div className="h-text relative z-10 flex max-w-xl flex-col items-center rounded-[48px] bg-[radial-gradient(closest-side,rgba(251,245,234,0.92),rgba(251,245,234,0.7)_70%,rgba(251,245,234,0))] px-6 py-4 text-center [@media(max-height:800px)]:py-1">
         <p className="font-serif text-[1.02rem] text-burgundy">जश्न-ए-शादी</p>
-        <h1 className="mt-5 [@media(max-height:800px)]:mt-3 flex flex-col items-center font-display leading-[1.05] text-[#2B1530]" aria-label={wedding.couple}>
-          <span className="block text-[clamp(3rem,13vw,6.2rem)]">{wedding.coupleParts[0]}</span>
+        <h1 className="h-title mt-5 [@media(max-height:800px)]:mt-3 flex flex-col items-center font-display leading-[1.05] text-[#2B1530]" aria-label={wedding.couple}>
+          <span className="block text-[clamp(3rem,13vw,6.2rem)]"><TypewriterText className="typewriter-first" text={wedding.coupleParts[0]} /></span>
           <span className="my-2 flex items-center gap-3 font-serif text-[clamp(1.15rem,4vw,1.6rem)] text-[#8E3B52]">
             <svg viewBox="-10 -10 20 20" width="12" height="12" aria-hidden="true">
               <path d={petalRing(4, 0, 9, 4)} fill="#B8925A" />
             </svg>
-            {wedding.coupleParts[1]}
+            <TypewriterText className="typewriter-middle" text={wedding.coupleParts[1]} />
             <svg viewBox="-10 -10 20 20" width="12" height="12" aria-hidden="true">
               <path d={petalRing(4, 0, 9, 4)} fill="#B8925A" />
             </svg>
           </span>
-          <span className="block text-[clamp(3rem,13vw,6.2rem)]">{wedding.coupleParts[2]}</span>
+          <span className="block text-[clamp(3rem,13vw,6.2rem)]"><TypewriterText className="typewriter-second" text={wedding.coupleParts[2]} /></span>
         </h1>
         <p className="mt-6 [@media(max-height:800px)]:mt-4 font-serif text-[clamp(0.98rem,3.4vw,1.15rem)] text-[#4A3440]">
           {wedding.bride.fullName} <span className="text-gold">·</span> {wedding.groom.fullName}
@@ -173,8 +177,8 @@ export default function Hero({ revealed }: { revealed: boolean }) {
           <span className="h-px w-14 bg-gradient-to-l from-transparent to-gold" />
         </div>
         <p className="mt-5 [@media(max-height:800px)]:mt-3 font-serif text-[clamp(1.15rem,4vw,1.5rem)] text-[#2B1530]">{wedding.weddingDay}</p>
-        <p className="mt-2 max-w-[26ch] font-serif text-[clamp(1rem,3.4vw,1.2rem)] leading-relaxed text-[#4A3440]">
-          हमारी खुशियों में आपका दिल से स्वागत है।
+        <p ref={welcome} className="h-welcome mt-2 max-w-[26ch] font-serif text-[clamp(1rem,3.4vw,1.2rem)] leading-relaxed text-[#4A3440]">
+          <TypewriterText text="बेलिम ख़ानदान आपका तहे दिल से स्वागत करता है।" />
         </p>
       </div>
       <ScrollCue show={revealed} />

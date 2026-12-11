@@ -6,6 +6,7 @@ import { useScene } from "@/lib/useScene";
 import { petalRing } from "@/lib/svg";
 import { formatPhone, wedding } from "@/lib/wedding";
 import { PHONE_ICON, WA_ICON } from "./icons";
+import { TypewriterText, useTypewriterLoop, useTypewriterPair } from "./TypewriterText";
 
 const INVITE = [
   "हमारे परिवार में खुशियों का एक खास मौका आने वाला है।",
@@ -28,6 +29,10 @@ function Side({ title, person, parents, city, tone }: { title: string; person: s
 
 export default function Family() {
   const root = useRef<HTMLElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+  const welcome = useRef<HTMLParagraphElement>(null);
+  useTypewriterPair(title, ".typewriter-first .typewriter-char", ".typewriter-second .typewriter-char", true, 1.4);
+  useTypewriterLoop(welcome, ".typewriter-char");
 
   useScene(
     root,
@@ -50,8 +55,8 @@ export default function Family() {
       <div className="relative mx-auto max-w-4xl text-center">
         {/* invitation */}
         <p className="fm-rise eyebrow text-rose-deep">दावतनामा</p>
-        <h2 id="fm-title" className="fm-rise mt-4 font-display text-[clamp(2.1rem,7vw,3.4rem)] leading-[1.25] text-burgundy">
-          {wedding.coupleParts[0]} <span className="font-serif text-[0.7em] text-rose-deep">{wedding.coupleParts[1]}</span> {wedding.coupleParts[2]}
+        <h2 ref={title} id="fm-title" aria-label={wedding.couple} className="fm-rise fm-title mt-4 font-display text-[clamp(2.1rem,7vw,3.4rem)] leading-[1.25] text-burgundy">
+          <TypewriterText className="typewriter-first" text={wedding.coupleParts[0]} /> <span className="font-serif text-[0.7em] text-rose-deep"><TypewriterText className="typewriter-middle" text={wedding.coupleParts[1]} /></span> <TypewriterText className="typewriter-second" text={wedding.coupleParts[2]} />
         </h2>
         <div className="mx-auto mt-6 max-w-xl space-y-2 font-serif text-[clamp(1.05rem,3.8vw,1.25rem)] leading-relaxed text-ink/85">
           {INVITE.map((l) => (
@@ -74,7 +79,7 @@ export default function Family() {
         <div className="mt-14">
           <p className="fm-rise font-serif text-[0.98rem] text-[#8A6530]">बुज़ुर्गों की दुआओं के साथ</p>
           <p className="fm-rise mt-1 font-serif text-[clamp(1.05rem,4vw,1.2rem)] text-ink/85">{wedding.grandparents}</p>
-          <p className="fm-rise mx-auto mt-8 max-w-lg font-display text-[clamp(1.4rem,5vw,1.9rem)] leading-[1.5] text-burgundy">आपका दिल से स्वागत है।</p>
+          <p ref={welcome} className="fm-rise fm-welcome mx-auto mt-8 max-w-lg font-display text-[clamp(1.4rem,5vw,1.9rem)] leading-[1.5] text-burgundy"><TypewriterText text="बेलिम ख़ानदान आपका तहे दिल से स्वागत करता है।" /></p>
         </div>
 
         {/* contacts */}
@@ -88,25 +93,26 @@ export default function Family() {
               <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#b8925a]" />
             </div>
             <h3 className="fm-rise mt-3 font-display text-[clamp(1.7rem,6vw,2.3rem)] leading-[1.3] text-burgundy">संपर्क करें</h3>
-            <ul className="mx-auto mt-5 grid max-w-3xl gap-1 sm:grid-cols-3 sm:divide-x sm:divide-gold/35">
+            <ul className="mx-auto mt-6 grid max-w-4xl gap-3 sm:grid-cols-3">
               {wedding.contacts.map((p) => (
-                <li key={p} className="fm-rise flex items-center justify-between gap-3 border-b border-gold/25 py-3 last:border-0 sm:flex-col sm:border-0 sm:px-3 sm:py-2">
-                  <p className="flex items-center gap-2 font-sans text-[1.15rem] font-semibold leading-none tabular-nums text-plum sm:text-[1.2rem]">
-                    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-gold" aria-hidden="true">
+                <li key={p} className="fm-rise rounded-[22px] border border-gold/35 px-4 py-5 transition-colors hover:border-gold/60 hover:bg-gold/5">
+                  <p className="flex items-center justify-center gap-2 font-sans text-[1.2rem] font-semibold leading-none tabular-nums text-plum">
+                    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0 text-gold" aria-hidden="true">
                       <path fill="currentColor" d={PHONE_ICON} />
                     </svg>
                     <span>{formatPhone(p)}</span>
                   </p>
-                  <div className="flex items-center gap-2">
+                  <div className="mt-4 grid grid-cols-2 gap-2">
                     <a
                       href={`tel:+91${p}`}
                       aria-label={`${formatPhone(p)} पर कॉल करें`}
                       title="कॉल करें"
-                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-burgundy text-ivory shadow-[0_6px_14px_-8px_rgba(110,31,51,0.6)] transition-colors hover:bg-[#5a1829] active:scale-[0.98]"
+                      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-burgundy/25 px-2 font-serif text-[0.9rem] text-burgundy transition-colors hover:bg-burgundy/5 active:scale-[0.98]"
                     >
                       <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
                         <path fill="currentColor" d={PHONE_ICON} />
                       </svg>
+                      कॉल करें
                     </a>
                     <a
                       href={`https://wa.me/91${p}`}
@@ -114,11 +120,12 @@ export default function Family() {
                       rel="noopener noreferrer"
                       aria-label={`${formatPhone(p)} पर WhatsApp करें`}
                       title="WhatsApp करें"
-                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1E7A4C] text-white shadow-[0_6px_14px_-8px_rgba(0,0,0,0.45)] transition-colors hover:bg-[#186640] active:scale-[0.98]"
+                      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-[#1E7A4C]/30 px-2 font-serif text-[0.9rem] text-[#1E7A4C] transition-colors hover:bg-[#1E7A4C]/5 active:scale-[0.98]"
                     >
-                      <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
                         <path fill="currentColor" d={WA_ICON} />
                       </svg>
+                      WhatsApp
                     </a>
                   </div>
                 </li>
