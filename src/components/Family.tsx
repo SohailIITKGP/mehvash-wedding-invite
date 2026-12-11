@@ -6,7 +6,7 @@ import { useScene } from "@/lib/useScene";
 import { petalRing } from "@/lib/svg";
 import { formatPhone, wedding } from "@/lib/wedding";
 import { PHONE_ICON, WA_ICON } from "./icons";
-import { TypewriterText, useTypewriterLoop, useTypewriterPair } from "./TypewriterText";
+import { TypewriterText, useTypewriterLoop, useTypewriterSequence } from "./TypewriterText";
 
 const INVITE = [
   "हमारे परिवार में खुशियों का एक खास मौका आने वाला है।",
@@ -31,7 +31,14 @@ export default function Family() {
   const root = useRef<HTMLElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const welcome = useRef<HTMLParagraphElement>(null);
-  useTypewriterPair(title, ".typewriter-first .typewriter-char", ".typewriter-second .typewriter-char", true, 1.4);
+  useTypewriterSequence(
+    title,
+    ".typewriter-first .typewriter-char",
+    ".typewriter-middle .typewriter-char",
+    ".typewriter-second .typewriter-char",
+    true,
+    1.4,
+  );
   useTypewriterLoop(welcome, ".typewriter-char");
 
   useScene(

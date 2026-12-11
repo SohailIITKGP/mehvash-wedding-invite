@@ -6,7 +6,7 @@ import { useMusic } from "./Music";
 import { applyCam, type Cam } from "@/lib/camera";
 import { archPath, sagPoints, seeded } from "@/lib/svg";
 import { wedding } from "@/lib/wedding";
-import { TypewriterText, useTypewriterPair } from "./TypewriterText";
+import { TypewriterText, useTypewriterSequence } from "./TypewriterText";
 
 /* World: 1000 wide; the venue entrance stands on y = 1000. */
 const ARCH = { x: 320, w: 360, top: 250, spring: 520 };
@@ -214,7 +214,12 @@ export default function Opening({ onDone }: { onDone: () => void }) {
   const cam = useRef<Cam>({ ...REST });
   const [busy, setBusy] = useState(false);
   const { start } = useMusic();
-  useTypewriterPair(root, ".op-title .typewriter-first .typewriter-char", ".op-title .typewriter-second .typewriter-char");
+  useTypewriterSequence(
+    root,
+    ".op-title .typewriter-first .typewriter-char",
+    ".op-title .typewriter-middle .typewriter-char",
+    ".op-title .typewriter-second .typewriter-char",
+  );
 
   // landscape screens keep the whole entrance (and room for the title) in frame
   const apply = () => applyCam(svg.current, cam.current, 1150 * (cam.current.W / REST.W));
@@ -284,7 +289,7 @@ export default function Opening({ onDone }: { onDone: () => void }) {
           <span className="gold-text gold-shine text-[clamp(2.6rem,10vw,4.6rem)] [@media(max-height:620px)]:text-[2.2rem]"><TypewriterText className="typewriter-first" text={wedding.coupleParts[0]} /></span>
           <span className="my-1 flex items-center gap-3 font-serif text-[clamp(1.05rem,3.6vw,1.35rem)] text-burgundy md:my-0 md:pt-3">
             <span className="h-px w-8 bg-gradient-to-r from-transparent to-gold" />
-            <TypewriterText text={wedding.coupleParts[1]} />
+            <TypewriterText className="typewriter-middle" text={wedding.coupleParts[1]} />
             <span className="h-px w-8 bg-gradient-to-l from-transparent to-gold" />
           </span>
           <span className="gold-text gold-shine text-[clamp(2.6rem,10vw,4.6rem)] [@media(max-height:620px)]:text-[2.2rem]"><TypewriterText className="typewriter-second" text={wedding.coupleParts[2]} /></span>

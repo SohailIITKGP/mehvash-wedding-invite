@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { archPath, petalRing } from "@/lib/svg";
 import { wedding } from "@/lib/wedding";
-import { TypewriterText, useTypewriterLoop, useTypewriterPair } from "./TypewriterText";
+import { TypewriterText, useTypewriterSequence } from "./TypewriterText";
 
 gsap.registerPlugin(useGSAP);
 
@@ -78,9 +78,14 @@ function ScrollCue({ show }: { show: boolean }) {
 
 export default function Hero({ revealed }: { revealed: boolean }) {
   const root = useRef<HTMLElement>(null);
-  const welcome = useRef<HTMLParagraphElement>(null);
-  useTypewriterPair(root, ".h-title .typewriter-first .typewriter-char", ".h-title .typewriter-second .typewriter-char", revealed, 1.4);
-  useTypewriterLoop(welcome, ".typewriter-char", revealed, 1.4);
+  useTypewriterSequence(
+    root,
+    ".h-title .typewriter-first .typewriter-char",
+    ".h-title .typewriter-middle .typewriter-char",
+    ".h-title .typewriter-second .typewriter-char",
+    revealed,
+    1.4,
+  );
 
   useGSAP(
     () => {
@@ -177,9 +182,7 @@ export default function Hero({ revealed }: { revealed: boolean }) {
           <span className="h-px w-14 bg-gradient-to-l from-transparent to-gold" />
         </div>
         <p className="mt-5 [@media(max-height:800px)]:mt-3 font-serif text-[clamp(1.15rem,4vw,1.5rem)] text-[#2B1530]">{wedding.weddingDay}</p>
-        <p ref={welcome} className="h-welcome mt-2 max-w-[26ch] font-serif text-[clamp(1rem,3.4vw,1.2rem)] leading-relaxed text-[#4A3440]">
-          <TypewriterText text="बेलिम ख़ानदान आपका तहे दिल से स्वागत करता है।" />
-        </p>
+        <p className="h-welcome mt-2 max-w-[26ch] font-serif text-[clamp(1rem,3.4vw,1.2rem)] leading-relaxed text-[#4A3440]">बेलिम ख़ानदान आपका तहे दिल से स्वागत करता है।</p>
       </div>
       <ScrollCue show={revealed} />
     </section>

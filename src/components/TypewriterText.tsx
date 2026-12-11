@@ -29,10 +29,11 @@ export function typewriterChars(tl: gsap.core.Timeline, chars: Element[], at = 0
   tl.to(chars, { autoAlpha: 1, duration: 0.01, stagger: speed, ease: "none" }, at);
 }
 
-export function useTypewriterPair(
+export function useTypewriterSequence(
   root: RefObject<HTMLElement | null>,
   firstSelector: string,
   secondSelector: string,
+  thirdSelector: string,
   enabled = true,
   startDelay = 0.8,
 ) {
@@ -40,35 +41,34 @@ export function useTypewriterPair(
     const el = root.current;
     if (!el || !enabled) return;
 
-    const first = Array.from(el.querySelectorAll(firstSelector));
-    const second = Array.from(el.querySelectorAll(secondSelector));
-    if (!first.length || !second.length) return;
+    const groups = [firstSelector, secondSelector, thirdSelector].map((selector) =>
+      Array.from(el.querySelectorAll(selector)),
+    );
+    if (groups.some((chars) => !chars.length)) return;
 
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-    const chars = [...first, ...second];
+    const chars = groups.flat();
     gsap.set(chars, { autoAlpha: 0 });
     let timeline: gsap.core.Timeline;
-    const animateIn = (chars: Element[]) => {
-      timeline.to(chars, { autoAlpha: 1, duration: 0.22, stagger: 0.4, ease: "power1.out" });
+    const animateIn = (group: Element[]) => {
+      timeline.to(group, { autoAlpha: 1, duration: 0.22, stagger: 0.4, ease: "power1.out" });
     };
-    const animateOut = (chars: Element[]) => {
-      timeline.to([...chars].reverse(), { autoAlpha: 0, duration: 0.16, stagger: 0.2, ease: "power1.in" });
+    const animateOut = (group: Element[]) => {
+      timeline.to([...group].reverse(), { autoAlpha: 0, duration: 0.16, stagger: 0.2, ease: "power1.in" });
     };
 
     timeline = gsap.timeline({
       paused: true,
       onComplete: () => timeline.play("alternate"),
     });
-    animateIn(first);
-    animateIn(second);
+    groups.forEach(animateIn);
     timeline.addLabel("alternate");
-    timeline.to(first, { autoAlpha: 1, duration: 1.8, stagger: 0 });
-    animateOut(first);
-    animateIn(first);
-    timeline.to(second, { autoAlpha: 1, duration: 1.8, stagger: 0 });
-    animateOut(second);
-    animateIn(second);
+    groups.forEach((group) => {
+      timeline.to(group, { autoAlpha: 1, duration: 1.8, stagger: 0 });
+      animateOut(group);
+      animateIn(group);
+    });
 
     let startTimer: number | undefined;
     const observer = new IntersectionObserver(([entry]) => {
@@ -89,7 +89,7 @@ export function useTypewriterPair(
       timeline.kill();
       gsap.set(chars, { clearProps: "visibility,opacity" });
     };
-  }, [enabled, firstSelector, root, secondSelector, startDelay]);
+  }, [enabled, firstSelector, root, secondSelector, startDelay, thirdSelector]);
 }
 
 export function useTypewriterLoop(

@@ -93,7 +93,6 @@ export default function Finale() {
         <p className="fn-in fn-welcome mx-auto mt-9 max-w-md font-serif text-[clamp(1.1rem,4.6vw,1.35rem)] leading-relaxed text-ivory [text-shadow:0_2px_12px_rgba(0,0,0,0.85)]">
           बेलिम ख़ानदान आपका तहे दिल से स्वागत करता है।
         </p>
-        <p className="fn-in fn-invite mt-6 font-display text-[clamp(1.6rem,7vw,2.4rem)] leading-[1.4] text-[#E8B4BE] [text-shadow:0_2px_14px_rgba(0,0,0,0.85)]">बेलिम ख़ानदान की ओर से आप सपरिवार आमंत्रित हैं।</p>
         <div className="fn-in mt-10 flex w-full max-w-md justify-center">
           <ShareButton />
         </div>

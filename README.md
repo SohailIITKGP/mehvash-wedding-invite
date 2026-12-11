@@ -165,7 +165,7 @@ scripts/
 ## Mobile fix (Mehwash-Monu-Wedding-Mobile-Fixed)
 
 - `color-scheme: only light` (CSS + viewport meta) stops Android Chrome/Samsung auto-dark from dimming the ivory design.
-- Content-first motion: section content settles on entry; couple names alternate slowly while visible, and the Belim welcome line types continuously. Nikah and the closing section use static text.
+- Content-first motion: the event schedule types in on entry; couple names loop in the order Mehwash, Hamrah, Monu. The home welcome stays static, while the family welcome types continuously.
 - Opening entrance shortened to ~1.3s after "आगे देखें"; still replays on every reload.
 - Heavy section art mounts only when near the viewport (smaller HTML, no tap stall).
 - Contacts use transparent gold-edged rows with matching burgundy call and green WhatsApp actions; no white cards.
