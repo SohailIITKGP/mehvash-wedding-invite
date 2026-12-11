@@ -86,7 +86,6 @@ export default function Venue() {
       <div className="relative mx-auto grid max-w-5xl items-center gap-10 md:grid-cols-2 md:gap-14">
         <div className="vn-hall relative overflow-hidden rounded-t-[999px] border border-gold/30 bg-gradient-to-b from-[#4d2752] to-[#2b1530] px-5 pb-4 pt-14">
           <Hall />
-          <p className="mt-2 text-center font-sans text-xs text-champagne/70">कलात्मक चित्र</p>
         </div>
         <div className="vn-text text-center md:text-left">
           <p className="eyebrow text-rose">शादी का स्थान</p>

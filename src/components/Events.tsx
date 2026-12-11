@@ -7,7 +7,6 @@ import { petalRing } from "@/lib/svg";
 import { wedding, type WeddingEvent } from "@/lib/wedding";
 
 const ACCENT: Record<WeddingEvent["id"], string> = {
-  baat: "#B8925A",
   haldi: "#C9962B",
   mehendi: "#66763F",
   daawat: "#A65E6C",

@@ -77,9 +77,9 @@ export default function Family() {
           <p className="fm-rise mx-auto mt-8 max-w-lg font-display text-[clamp(1.4rem,5vw,1.9rem)] leading-[1.5] text-burgundy">आपका दिल से स्वागत है।</p>
         </div>
 
-        {/* contacts — clean cards: legible number, two equal, high-contrast actions */}
+        {/* contacts */}
         <div id="sampark" className="mt-16 scroll-mt-24">
-          <div className="mx-auto max-w-4xl rounded-[28px] border border-gold/45 bg-[linear-gradient(160deg,rgba(251,245,234,0.82),rgba(244,233,214,0.9))] px-3 py-8 shadow-[0_24px_54px_-42px_rgba(43,21,48,0.5)] sm:px-8 md:py-10">
+          <div className="mx-auto max-w-4xl">
             <div className="flex items-center justify-center gap-3" aria-hidden="true">
               <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#b8925a]" />
               <svg viewBox="-10 -10 20 20" width="12" height="12">
@@ -88,39 +88,37 @@ export default function Family() {
               <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#b8925a]" />
             </div>
             <h3 className="fm-rise mt-3 font-display text-[clamp(1.7rem,6vw,2.3rem)] leading-[1.3] text-burgundy">संपर्क करें</h3>
-            <ul className="mt-6 grid gap-3.5 sm:gap-4 md:grid-cols-3">
+            <ul className="mx-auto mt-5 grid max-w-3xl gap-1 sm:grid-cols-3 sm:divide-x sm:divide-gold/35">
               {wedding.contacts.map((p) => (
-                <li key={p} className="fm-rise rounded-[22px] border border-gold/35 bg-[#FBF5EA]/65 px-3 py-5 shadow-[0_12px_26px_-22px_rgba(43,21,48,0.55)] sm:px-4">
-                  <p className="flex items-center justify-center gap-2 font-sans text-[1.45rem] font-semibold leading-none tabular-nums text-plum">
-                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-gold/30 bg-cream/75">
-                      <svg viewBox="0 0 24 24" className="h-[16px] w-[16px] text-gold" aria-hidden="true">
-                        <path fill="currentColor" d={PHONE_ICON} />
-                      </svg>
-                    </span>
+                <li key={p} className="fm-rise flex items-center justify-between gap-3 border-b border-gold/25 py-3 last:border-0 sm:flex-col sm:border-0 sm:px-3 sm:py-2">
+                  <p className="flex items-center gap-2 font-sans text-[1.15rem] font-semibold leading-none tabular-nums text-plum sm:text-[1.2rem]">
+                    <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 text-gold" aria-hidden="true">
+                      <path fill="currentColor" d={PHONE_ICON} />
+                    </svg>
                     <span>{formatPhone(p)}</span>
                   </p>
-                  <div className="mt-4 grid grid-cols-2 gap-2.5">
+                  <div className="flex items-center gap-2">
                     <a
                       href={`tel:+91${p}`}
                       aria-label={`${formatPhone(p)} पर कॉल करें`}
-                      className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-full border border-burgundy/20 bg-burgundy px-2 font-sans text-[0.95rem] font-medium text-ivory shadow-[0_7px_16px_-11px_rgba(110,31,51,0.8)] transition-[transform,background-color,box-shadow] hover:bg-[#5a1829] active:scale-[0.98]"
+                      title="कॉल करें"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-burgundy text-ivory shadow-[0_6px_14px_-8px_rgba(110,31,51,0.6)] transition-colors hover:bg-[#5a1829] active:scale-[0.98]"
                     >
-                      <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
                         <path fill="currentColor" d={PHONE_ICON} />
                       </svg>
-                      कॉल करें
                     </a>
                     <a
                       href={`https://wa.me/91${p}`}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${formatPhone(p)} पर WhatsApp करें`}
-                      className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-full border border-[#56664C]/20 bg-[#56664C] px-2 font-sans text-[0.95rem] font-medium text-ivory shadow-[0_7px_16px_-11px_rgba(43,60,37,0.7)] transition-[transform,background-color,box-shadow] hover:bg-[#46553D] active:scale-[0.98]"
+                      title="WhatsApp करें"
+                      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1E7A4C] text-white shadow-[0_6px_14px_-8px_rgba(0,0,0,0.45)] transition-colors hover:bg-[#186640] active:scale-[0.98]"
                     >
-                      <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
                         <path fill="currentColor" d={WA_ICON} />
                       </svg>
-                      WhatsApp
                     </a>
                   </div>
                 </li>

@@ -16,7 +16,7 @@ to Vercel as is.
   4. the scene settles and the text appears: **हल्दी · 24 दिसंबर 2026 | गुरुवार** · “रंग, रौनक और अपनों की मुस्कानें।”
 
   No time is shown, because none is confirmed yet.
-- **Timeline.** There are five ceremonies, grouped by date. रस्म-ए-बात (दोपहर 3:00 बजे) and हल्दी (no time) share 24 दिसंबर without implying which comes first. Then मेहंदी (25 दिसंबर, शाम 6:00 बजे), दावत-ए-आम (27 दिसंबर, शाम 6:00 बजे) and सुन्नत-ए-निकाह (27 दिसंबर, रात 8:00 बजे).
+- **Timeline.** There are four ceremonies, grouped by date: हल्दी (24 दिसंबर, no time), मेहंदी (25 दिसंबर, शाम 6:00 बजे), दावत-ए-आम (27 दिसंबर, शाम 6:00 बजे) and सुन्नत-ए-निकाह (27 दिसंबर, रात 8:00 बजे).
 - **Bride section.** The section shows the label “दुल्हन”, the heading “मेहवश” and the new welcome text. The name/city line was removed.
 - **Baraat removed completely.** The scene, its characters, the dhol audio layer and the nav link are gone.
 - **Venue.** There is exactly **one** Maps button on the whole site, “लोकेशन देखें”, and it points to the exact venue coordinates. “रास्ता देखें” was removed. The timeline shows the Daawat venue as plain text.
@@ -52,7 +52,7 @@ Every scene plays automatically, once, when it comes into view. Nothing is pinne
   - The opening shows on load and again after a reload; there is no “छोड़ें”; the hero is not clipped; the scroll cue is visible.
   - The bride section shows exactly “दुल्हन” / “मेहवश” and the new text, with no city line.
   - The Haldi section shows “हल्दी” and “24 दिसंबर 2026 | गुरुवार”, and no time.
-  - Mehendi shows 25 दिसंबर 2026 · शुक्रवार | शाम 6:00 बजे, and all 5 timeline entries render correctly.
+  - Mehendi shows 25 दिसंबर 2026 · शुक्रवार | शाम 6:00 बजे, and all 4 timeline entries render correctly.
   - The page has exactly one Maps link, with the exact coordinates.
   - There is no calendar, no Baraat, no dead anchor links and no “undefined”/“null” text.
   - The credit is readable and plain text.

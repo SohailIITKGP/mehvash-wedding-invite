@@ -6,7 +6,7 @@
  */
 
 export type WeddingEvent = {
-  id: "baat" | "haldi" | "mehendi" | "daawat" | "nikah";
+  id: "haldi" | "mehendi" | "daawat" | "nikah";
   name: string;
   date: string; // "24 दिसंबर 2026"
   day: string; // "गुरुवार"
@@ -18,20 +18,8 @@ export type WeddingEvent = {
   note: string;
 };
 
-/**
- * Ceremonies in date order. रस्म-ए-बात and हल्दी are both on 24 December;
- * हल्दी has no confirmed time, so neither order nor time is implied for it.
- */
+/** Ceremonies in date order. हल्दी has no confirmed time, so none is shown. */
 const EVENTS: WeddingEvent[] = [
-  {
-    id: "baat",
-    name: "रस्म-ए-बात",
-    date: "24 दिसंबर 2026",
-    day: "गुरुवार",
-    time: "दोपहर 3:00 बजे",
-    startsAt: "2026-12-24T15:00:00+05:30",
-    note: "रिश्ते की पहली मीठी रस्म",
-  },
   {
     id: "haldi",
     name: "हल्दी",
