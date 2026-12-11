@@ -65,7 +65,7 @@ Every scene plays automatically, once, when it comes into view. Nothing is pinne
 
 ## Music
 
-`public/audio/wedding-theme.mp3` is an **original instrumental composed for this site**. Its brighter D-major melody, plucked-string arpeggios and light dholak groove are designed for a cheerful wedding feel. It is synthesised from scratch with `scripts/compose-music.mjs`, using no samples or third-party recordings, and loops seamlessly.
+The active soundtrack is `public/audio/bdb179b1-7f7b-47b1-8e4c-1b6572c013a2.mp3`.
 
 How the music works:
 
@@ -74,13 +74,13 @@ How the music works:
 - It pauses when the tab is hidden and resumes when the guest comes back.
 - The floating button at the bottom right turns it on and off.
 
-To regenerate the track:
+To generate the optional original instrumental alternative:
 
 ```bash
 npm run music
 ```
 
-To use your own track, replace `public/audio/wedding-theme.mp3` and keep the same file name.
+This writes `public/audio/wedding-theme.mp3`. To switch tracks, update `SRC` in `src/components/Music.tsx`.
 
 ## Editing the details
 
@@ -155,7 +155,8 @@ src/
     camera.ts              SVG "camera" (viewBox framing for any screen shape)
     svg.ts                 geometry helpers (Mughal arches, petals…)
 public/
-  audio/wedding-theme.mp3  original music
+  audio/bdb179b1-7f7b-47b1-8e4c-1b6572c013a2.mp3  active soundtrack
+  audio/wedding-theme.mp3  optional generated alternative
   og.jpg                   WhatsApp/social preview
 scripts/
   compose-music.mjs        theme generator
@@ -164,7 +165,7 @@ scripts/
 ## Mobile fix (Mehwash-Monu-Wedding-Mobile-Fixed)
 
 - `color-scheme: only light` (CSS + viewport meta) stops Android Chrome/Samsung auto-dark from dimming the ivory design.
-- Content-first motion: the event schedule types in on entry; couple names loop in the order Mehwash, Hamrah, Monu. The home welcome stays static, while the family welcome types continuously.
+- Content-first motion: the full event schedule types in on entry, holds for 15 seconds, then repeats. Couple names loop in the order Mehwash, Hamrah, Monu. The home welcome stays static, while the family welcome types continuously.
 - Opening entrance shortened to ~1.3s after "आगे देखें"; still replays on every reload.
 - Heavy section art mounts only when near the viewport (smaller HTML, no tap stall).
 - Contacts use transparent gold-edged rows with matching burgundy call and green WhatsApp actions; no white cards.

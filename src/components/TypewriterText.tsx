@@ -92,11 +92,26 @@ export function useTypewriterSequence(
   }, [enabled, firstSelector, root, secondSelector, startDelay, thirdSelector]);
 }
 
+type TypewriterLoopOptions = {
+  enabled?: boolean;
+  startDelay?: number;
+  holdDuration?: number;
+  typingSpeed?: number;
+  eraseSpeed?: number;
+  repeatDelay?: number;
+};
+
 export function useTypewriterLoop(
   root: RefObject<HTMLElement | null>,
   selector: string,
-  enabled = true,
-  startDelay = 0.8,
+  {
+    enabled = true,
+    startDelay = 0.8,
+    holdDuration = 1.6,
+    typingSpeed = 0.16,
+    eraseSpeed = 0.1,
+    repeatDelay = 0.8,
+  }: TypewriterLoopOptions = {},
 ) {
   useEffect(() => {
     const el = root.current;
@@ -106,11 +121,11 @@ export function useTypewriterLoop(
     if (!chars.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     gsap.set(chars, { autoAlpha: 0 });
-    const timeline = gsap.timeline({ paused: true, repeat: -1, repeatDelay: 0.8 });
+    const timeline = gsap.timeline({ paused: true, repeat: -1, repeatDelay });
     timeline
-      .to(chars, { autoAlpha: 1, duration: 0.12, stagger: 0.16, ease: "power1.out" })
-      .to(chars, { autoAlpha: 1, duration: 1.6, stagger: 0 })
-      .to([...chars].reverse(), { autoAlpha: 0, duration: 0.12, stagger: 0.1, ease: "power1.in" });
+      .to(chars, { autoAlpha: 1, duration: 0.12, stagger: typingSpeed, ease: "power1.out" })
+      .to(chars, { autoAlpha: 1, duration: holdDuration, stagger: 0 })
+      .to([...chars].reverse(), { autoAlpha: 0, duration: 0.12, stagger: eraseSpeed, ease: "power1.in" });
 
     let startTimer: number | undefined;
     const observer = new IntersectionObserver(([entry]) => {
@@ -131,5 +146,5 @@ export function useTypewriterLoop(
       timeline.kill();
       gsap.set(chars, { clearProps: "visibility,opacity" });
     };
-  }, [enabled, root, selector, startDelay]);
+  }, [enabled, eraseSpeed, holdDuration, repeatDelay, root, selector, startDelay, typingSpeed]);
 }

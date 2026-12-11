@@ -7,7 +7,7 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState } f
  * Uses Web Audio (GainNode) when available so fades also work on iOS, where
  * HTMLMediaElement.volume is read-only. Falls back to element volume otherwise.
  */
-const SRC = "/audio/wedding-theme.mp3?v=2";
+const SRC = "/audio/bdb179b1-7f7b-47b1-8e4c-1b6572c013a2.mp3";
 const TARGET = 0.3; // keep the upbeat theme soft under the invitation
 
 type Ctx = {

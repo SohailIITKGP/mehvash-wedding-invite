@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { useScene } from "@/lib/useScene";
 import { petalRing } from "@/lib/svg";
 import { wedding, type WeddingEvent } from "@/lib/wedding";
-import { TypewriterText, typewriterChars } from "./TypewriterText";
+import { TypewriterText, useTypewriterLoop } from "./TypewriterText";
 
 const ACCENT: Record<WeddingEvent["id"], string> = {
   haldi: "#C9962B",
@@ -24,6 +24,13 @@ const days: WeddingEvent[][] = wedding.events.reduce<WeddingEvent[][]>((acc, ev)
 
 export default function Events() {
   const root = useRef<HTMLElement>(null);
+  useTypewriterLoop(root, ".ev-type .typewriter-char", {
+    startDelay: 0.8,
+    holdDuration: 15,
+    typingSpeed: 0.035,
+    eraseSpeed: 0.008,
+    repeatDelay: 0.5,
+  });
 
   useScene(
     root,
@@ -31,7 +38,6 @@ export default function Events() {
       gsap.set(q(".ev-head > *"), { y: 10 });
       gsap.set(q(".ev-row"), { y: 14 });
       gsap.set(q(".ev-rule"), { scaleX: 0, transformOrigin: "0 50%" });
-      typewriterChars(tl, q(".ev-type .typewriter-char"), 0, 0.035);
       tl.to(q(".ev-head > *"), { y: 0, duration: 0.5, stagger: 0.05, ease: "power2.out" }, 0)
         .to(q(".ev-rule"), { scaleX: 1, duration: 1.2, stagger: 0.18, ease: "power2.inOut" }, 0.3)
         .to(q(".ev-row"), { y: 0, duration: 0.55, stagger: 0.06, ease: "power2.out" }, 0.05);
