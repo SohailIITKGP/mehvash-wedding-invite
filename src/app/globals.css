@@ -1,0 +1,447 @@
+@import "tailwindcss";
+
+@theme {
+  --color-plum: #2b1530;
+  --color-plum-2: #3e1f42;
+  --color-ivory: #fbf5ea;
+  --color-cream: #f4e9d6;
+  --color-champagne: #ead7b3;
+  --color-gold: #b8925a;
+  --color-gold-soft: #d8bc86;
+  --color-rose: #d4a1a6;
+  --color-rose-deep: #a65e6c;
+  --color-sage: #a3ae8b;
+  --color-mehendi: #66763f;
+  --color-burgundy: #6e1f33;
+  --color-emerald: #0f4a3f;
+  --color-ink: #2a1c22;
+
+  --font-display: var(--font-tiro), "Noto Serif Devanagari", serif;
+  --font-serif: var(--font-noto-serif), "Tiro Devanagari Hindi", serif;
+  --font-sans: var(--font-mukta), system-ui, sans-serif;
+  --font-latin: var(--font-cormorant), Georgia, serif;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+  background: #2b1530;
+}
+body {
+  font-family: var(--font-sans);
+  color: #2a1c22;
+  background: #fbf5ea;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+body.is-locked {
+  overflow: hidden;
+  height: 100svh;
+}
+::selection {
+  background: #d4a1a666;
+}
+.font-display,
+.font-serif {
+  line-height: 1.45;
+}
+
+/* ───────── typography helpers ───────── */
+.gold-text {
+  background-image: linear-gradient(100deg, #8a6a32 0%, #e9d29b 25%, #b8925a 45%, #fff1cc 52%, #b8925a 62%, #e2c58a 80%, #8a6a32 100%);
+  background-size: 250% 100%;
+  background-position: 100% 0;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  padding-block: 0.12em;
+}
+.gold-shine {
+  animation: gold-shine 8s ease-in-out infinite;
+}
+@keyframes gold-shine {
+  0%,
+  100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0% 0;
+  }
+}
+.eyebrow {
+  font-family: var(--font-serif);
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+}
+.paper {
+  background-image:
+    radial-gradient(rgba(120, 90, 60, 0.06) 1px, transparent 1px),
+    radial-gradient(rgba(120, 90, 60, 0.04) 1px, transparent 1px);
+  background-size: 7px 7px, 11px 11px;
+  background-position: 0 0, 3px 5px;
+}
+
+/* ───────── buttons ───────── */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  min-height: 50px;
+  padding: 0.65rem 1.6rem;
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-size: 1.04rem;
+  transition:
+    transform 0.3s ease,
+    background 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+.btn:active {
+  transform: scale(0.98);
+}
+.btn-gold {
+  color: #2b1530;
+  background: linear-gradient(120deg, #a8843f, #f1dca6 45%, #c8a66a 60%, #9b7738);
+  background-size: 200% 100%;
+  box-shadow:
+    0 12px 30px -12px rgba(184, 146, 90, 0.8),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+.btn-gold:hover {
+  background-position: 100% 0;
+}
+.btn-plum {
+  color: #fbf5ea;
+  background: #3e1f42;
+  box-shadow: 0 12px 30px -14px rgba(43, 21, 48, 0.9);
+}
+.btn-plum:hover {
+  background: #4d2752;
+}
+.btn-line {
+  border: 1px solid color-mix(in srgb, currentColor 45%, transparent);
+}
+.btn-line:hover {
+  border-color: currentColor;
+}
+
+:focus-visible {
+  outline: 2px solid #d8bc86;
+  outline-offset: 3px;
+  border-radius: 8px;
+}
+
+/* ───────── ambient loops ───────── */
+.sway {
+  transform-origin: 50% 0;
+  animation: sway 6s ease-in-out infinite;
+}
+@keyframes sway {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(2deg);
+  }
+}
+.lantern-halo {
+  animation: flicker 3.2s ease-in-out infinite;
+}
+@keyframes flicker {
+  0%,
+  100% {
+    opacity: 0.85;
+  }
+  40% {
+    opacity: 1;
+  }
+  60% {
+    opacity: 0.7;
+  }
+}
+.twinkle {
+  animation: twinkle 2.6s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.35;
+  }
+}
+.strand {
+  animation: strand 4.5s ease-in-out infinite;
+}
+@keyframes strand {
+  0%,
+  100% {
+    transform: rotate(-1.6deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+/* Generic articulated-limb loop for the illustrated characters.
+   Each <g class="lb"> sets --a0/--a1 (angles), --d (duration), --dl (delay).
+   SVG groups rotate around their local origin (0,0) = the joint. */
+.lb {
+  animation: limb var(--d, 1s) ease-in-out var(--dl, 0s) infinite;
+}
+@keyframes limb {
+  0%,
+  100% {
+    transform: rotate(var(--a0, 0deg));
+  }
+  50% {
+    transform: rotate(var(--a1, 0deg));
+  }
+}
+.bob {
+  animation: bob var(--d, 1s) ease-in-out var(--dl, 0s) infinite;
+}
+@keyframes bob {
+  0%,
+  100% {
+    transform: translate(0, 0) rotate(var(--r0, 0deg));
+  }
+  50% {
+    transform: translate(var(--bx, 0px), var(--b, -4px)) rotate(var(--r1, 0deg));
+  }
+}
+
+.petal {
+  position: absolute;
+  top: -5%;
+  border-radius: 80% 0 80% 0;
+  opacity: 0;
+  animation: petal-fall linear infinite;
+}
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -5vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  10% {
+    opacity: 0.9;
+  }
+  90% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translate3d(var(--drift), 110vh, 0) rotate(540deg);
+    opacity: 0;
+  }
+}
+.dust {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffe7ad;
+  box-shadow: 0 0 6px 1px rgba(255, 214, 140, 0.7);
+  animation: dust ease-in-out infinite;
+  opacity: 0;
+}
+@keyframes dust {
+  0% {
+    transform: translate3d(0, 0, 0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(var(--dx), var(--dy), 0);
+    opacity: 0;
+  }
+}
+
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+/* pause every loop in a scene that is off-screen */
+.scene-off *,
+.scene-off *::before,
+.scene-off *::after {
+  animation-play-state: paused !important;
+}
+
+.replay-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.45rem 0.9rem;
+  border-radius: 999px;
+  font-family: var(--font-serif);
+  font-size: 0.85rem;
+  color: #fbf5ea;
+  background: rgba(20, 10, 22, 0.42);
+  border: 1px solid rgba(234, 215, 179, 0.35);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  transition: opacity 0.6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .petal,
+  .dust {
+    display: none;
+  }
+  .draw {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* ───────── the single entrance button ───────── */
+.btn-enter {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7rem;
+  min-width: 220px;
+  min-height: 58px;
+  padding: 0.8rem 2.2rem;
+  border-radius: 999px;
+  overflow: hidden;
+  isolation: isolate;
+  font-family: var(--font-display);
+  font-size: 1.22rem;
+  line-height: 1.2;
+  color: #2b1530;
+  background: linear-gradient(115deg, #b38b4a 0%, #f3e1ae 38%, #e2c58a 55%, #b8925a 100%);
+  box-shadow:
+    0 0 0 1px rgba(255, 241, 204, 0.55) inset,
+    0 0 0 5px rgba(234, 215, 179, 0.14),
+    0 18px 40px -14px rgba(255, 196, 120, 0.55);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+  animation: enter-glow 3.2s ease-in-out infinite;
+}
+.btn-enter::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.75) 48%, transparent 66%);
+  transform: translateX(-120%);
+  animation: enter-shine 3.6s ease-in-out 1.2s infinite;
+}
+.btn-enter::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: inherit;
+  border: 1px solid rgba(110, 31, 51, 0.25);
+  pointer-events: none;
+}
+.btn-enter:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 0 0 1px rgba(255, 241, 204, 0.7) inset,
+    0 0 0 7px rgba(234, 215, 179, 0.2),
+    0 24px 50px -14px rgba(255, 196, 120, 0.75);
+}
+.btn-enter:active {
+  transform: scale(0.97);
+}
+.btn-enter:disabled {
+  cursor: default;
+}
+@keyframes enter-shine {
+  0% {
+    transform: translateX(-120%);
+  }
+  45%,
+  100% {
+    transform: translateX(120%);
+  }
+}
+@keyframes enter-glow {
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 1px rgba(255, 241, 204, 0.55) inset,
+      0 0 0 5px rgba(234, 215, 179, 0.12),
+      0 18px 40px -14px rgba(255, 196, 120, 0.5);
+  }
+  50% {
+    box-shadow:
+      0 0 0 1px rgba(255, 241, 204, 0.7) inset,
+      0 0 0 9px rgba(234, 215, 179, 0.08),
+      0 18px 50px -10px rgba(255, 196, 120, 0.75);
+  }
+}
+
+/* ───────── hero scroll cue ───────── */
+.scroll-cue-line {
+  animation: cue-flow 2.2s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+}
+.scroll-cue-arrow {
+  animation: cue-bob 2.2s ease-in-out infinite;
+}
+@keyframes cue-flow {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 0.2;
+  }
+  45% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0.2;
+  }
+}
+@keyframes cue-bob {
+  0%,
+  100% {
+    transform: translateY(-3px);
+  }
+  50% {
+    transform: translateY(5px);
+  }
+}
+
+/* sections leave room for the slim sticky header when jumped to */
+section[id] {
+  scroll-margin-top: 56px;
+}
+
+/* soft joins between sections, so the page reads as one continuous journey */
+.fade-top,
+.fade-bottom {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: var(--h, 64px);
+  pointer-events: none;
+  z-index: 1;
+}
+.fade-top {
+  top: 0;
+  background: linear-gradient(var(--c, #fbf5ea), transparent);
+}
+.fade-bottom {
+  bottom: 0;
+  background: linear-gradient(transparent, var(--c, #fbf5ea));
+}
