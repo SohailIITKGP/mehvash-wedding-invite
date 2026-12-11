@@ -57,23 +57,23 @@ export default function Haldi() {
       gsap.set(q(".hd-line"), { y: 10 });
 
       // 1 — courtyard reveal: the sun comes up over the arcade, the camera drifts back
-      tl.to(q(".hd-dim"), { opacity: 0, duration: 2.4, ease: "sine.inOut" }, 0)
-        .to(q(".hd-rays"), { opacity: 1, duration: 2.6, ease: "sine.inOut" }, 0.2)
-        .to(q(".hd-fringe"), { y: 0, duration: 1.6, ease: "power3.out" }, 0.1)
-        .to(q(".hd-swag"), { scaleY: 1, duration: 1.2, ease: "back.out(1.6)", stagger: 0.08 }, 0.3)
-        .to(cam.current, shot(S.reveal, 4.2, "power3.inOut"), 0.4);
+      tl.to(q(".hd-dim"), { opacity: 0, duration: 1.5, ease: "sine.inOut" }, 0)
+        .to(q(".hd-rays"), { opacity: 1, duration: 1.7, ease: "sine.inOut" }, 0.15)
+        .to(q(".hd-fringe"), { y: 0, duration: 1, ease: "power3.out" }, 0.1)
+        .to(q(".hd-swag"), { scaleY: 1, duration: 0.8, ease: "back.out(1.6)", stagger: 0.05 }, 0.2)
+        .to(cam.current, shot(S.reveal, 2.8, "power3.inOut"), 0.3);
       // 2 — floral celebration: drapes fall, the flower wall blooms row by row
-      tl.to(q(".hd-drape"), { y: 0, opacity: 1, duration: 1.6, ease: "power3.out", stagger: 0.15 }, 1.0)
-        .to(q(".hd-wallbase"), { opacity: 1, duration: 0.8, ease: "sine.out" }, 0.35)
-        .to(q(".hd-wall"), { opacity: 1, scale: 1, duration: 0.9, ease: "back.out(1.4)", stagger: 0.14 }, 0.45)
-        .to(q(".hd-arch-garland"), { opacity: 1, duration: 1.2, ease: "sine.inOut" }, 2.1)
-        .to(q(".hd-props, .hd-plant"), { y: 0, opacity: 1, duration: 1.1, ease: "power3.out", stagger: 0.12 }, 2.6)
-        .to(q(".hd-fg"), { y: 0, duration: 1.6, ease: "power3.out" }, 2.8);
+      tl.to(q(".hd-drape"), { y: 0, opacity: 1, duration: 1, ease: "power3.out", stagger: 0.08 }, 0.7)
+        .to(q(".hd-wallbase"), { opacity: 1, duration: 0.6, ease: "sine.out" }, 0.3)
+        .to(q(".hd-wall"), { opacity: 1, scale: 1, duration: 0.65, ease: "back.out(1.4)", stagger: 0.08 }, 0.35)
+        .to(q(".hd-arch-garland"), { opacity: 1, duration: 0.85, ease: "sine.inOut" }, 1.5)
+        .to(q(".hd-props, .hd-plant"), { y: 0, opacity: 1, duration: 0.75, ease: "power3.out", stagger: 0.07 }, 1.7)
+        .to(q(".hd-fg"), { y: 0, duration: 0.9, ease: "power3.out" }, 1.8);
       // 3 — the bridal moment
-      tl.to(q(".hd-halo"), { opacity: 1, duration: 2.2, ease: "sine.inOut" }, 3.2)
-        .to(q(".hd-bride"), { y: 0, opacity: 1, duration: 1.8, ease: "power3.out" }, 3.4);
+      tl.to(q(".hd-halo"), { opacity: 1, duration: 1.2, ease: "sine.inOut" }, 1.8)
+        .to(q(".hd-bride"), { y: 0, opacity: 1, duration: 0.9, ease: "power3.out" }, 2);
       // 4 — final composition and the details
-      tl.to(cam.current, shot(S.settle, 2.6, "sine.inOut"), 4.6)
+      tl.to(cam.current, shot(S.settle, 1.5, "sine.inOut"), 3.2)
         .to(q(".hd-line"), { y: 0, duration: 0.6, ease: "power2.out", stagger: 0.05 }, 0);
     },
     { threshold: 0.25, track: true, ready: near },

@@ -73,7 +73,7 @@ function BridalScene() {
 
       {/* the bride */}
       <g className="bc-bride">
-        <Bride x={175} y={250} width={250} height={540} />
+        <Bride className="bride-idle" x={175} y={250} width={250} height={540} />
       </g>
 
       {/* sill with flowers & diyas-like lanterns */}
@@ -108,7 +108,7 @@ export default function BrideCelebration() {
 
       tl.to(q(".bc-layer"), { opacity: 1, y: 0, duration: 1.4, ease: "power3.out", stagger: 0.25 }, 0)
         .to(q(".bc-glow"), { opacity: 1, duration: 2.2, ease: "sine.inOut" }, 0.6)
-        .to(q(".bc-bride"), { opacity: 1, y: 0, duration: 1.8, ease: "power3.out" }, 0.9)
+        .to(q(".bc-bride"), { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 0.25)
         .to(q(".bc-pearl"), { scale: 1, duration: 0.4, stagger: 0.025, ease: "back.out(3)" }, 1.0)
         .to(q(".bc-bloom"), { scale: 1, duration: 0.8, stagger: 0.12, ease: "back.out(2)" }, 1.6)
         .to(q(".bc-text > *"), { y: 0, duration: 0.6, stagger: 0.05, ease: "power2.out" }, 0);

@@ -505,7 +505,9 @@ function HaldiWorld() {
       {/* the bride */}
       <g className="hd-bride">
         <g transform="translate(800 728) scale(1.02)">
-          <HaldiBride />
+          <g className="bride-idle">
+            <HaldiBride />
+          </g>
         </g>
       </g>
 

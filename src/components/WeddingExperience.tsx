@@ -14,6 +14,7 @@ import Nikah from "./Nikah";
 import Venue from "./Venue";
 import Family from "./Family";
 import Finale from "./Finale";
+import { Petals } from "./ornaments";
 
 /** Everything below the hero. Memoized: revealing the site must not re-render these heavy scenes. */
 const Story = memo(function Story() {
@@ -57,6 +58,11 @@ export default function WeddingExperience() {
           <Story />
         </RevealedCtx.Provider>
       </main>
+      {revealed && (
+        <div className="pointer-events-none fixed inset-0 z-20 opacity-70" aria-hidden="true">
+          <Petals count={12} colors={["#E8B4BE", "#F3D9D2", "#FFFDF6", "#EAD7B3"]} seed={42} />
+        </div>
+      )}
       <MusicToggle visible={revealed} />
     </MusicProvider>
   );

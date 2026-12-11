@@ -150,7 +150,7 @@ export default function Hero({ revealed }: { revealed: boolean }) {
       </div>
 
       <div className="h-text relative z-10 flex max-w-xl flex-col items-center rounded-[48px] bg-[radial-gradient(closest-side,rgba(251,245,234,0.92),rgba(251,245,234,0.7)_70%,rgba(251,245,234,0))] px-6 py-4 text-center [@media(max-height:800px)]:py-1">
-        <p className="font-serif text-[1.02rem] text-burgundy">दावत-ए-शादी</p>
+        <p className="font-serif text-[1.02rem] text-burgundy">जश्न-ए-शादी</p>
         <h1 className="mt-5 [@media(max-height:800px)]:mt-3 flex flex-col items-center font-display leading-[1.05] text-[#2B1530]" aria-label={wedding.couple}>
           <span className="block text-[clamp(3rem,13vw,6.2rem)]">{wedding.coupleParts[0]}</span>
           <span className="my-2 flex items-center gap-3 font-serif text-[clamp(1.15rem,4vw,1.6rem)] text-[#8E3B52]">

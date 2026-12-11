@@ -8,8 +8,8 @@ import { archPath } from "@/lib/svg";
 import { Bloom, FairyLights, Garland, GoldDust, JaliPattern, Lantern, Petals } from "./ornaments";
 import { ShareButton } from "./Actions";
 import Countdown from "./Countdown";
-import { formatPhone, wedding } from "@/lib/wedding";
-import { PHONE_ICON, WA_ICON } from "./icons";
+import { wedding } from "@/lib/wedding";
+import { WA_ICON } from "./icons";
 
 export default function Finale() {
   const root = useRef<HTMLElement>(null);
@@ -118,33 +118,19 @@ export default function Finale() {
         <p className="font-serif text-[0.98rem] text-[#F4E9D6]/90">मेहवश के परिवार की ओर से, प्यार के साथ</p>
         <div className="mx-auto mt-5 h-px w-16 bg-gradient-to-r from-transparent via-gold/40 to-transparent" aria-hidden="true" />
         {/* developer credit + contact (secondary; the company name itself is plain text) */}
-        <div className="mt-4 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-4">
+        <div className="mt-4 flex items-center justify-center gap-3">
           <p className="font-latin text-[0.95rem] tracking-[0.06em] text-[#EAD7B3]/85">Developed by Konnsept LLP</p>
-          <span className="hidden h-4 w-px bg-[#EAD7B3]/30 sm:block" aria-hidden="true" />
-          <div className="flex items-center gap-2.5">
-            <a
-              href={`tel:+91${wedding.developer.phone}`}
-              aria-label={`Konnsept LLP: ${formatPhone(wedding.developer.phone)} पर कॉल करें`}
-              className="inline-flex min-h-[44px] items-center gap-1.5 px-1 font-sans text-[0.95rem] tabular-nums text-[#F4E9D6]"
-            >
-              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5 text-[#D8BC86]" aria-hidden="true">
-                <path fill="currentColor" d={PHONE_ICON} />
-              </svg>
-              {formatPhone(wedding.developer.phone)}
-            </a>
-            <a
-              href={wedding.developer.whatsapp}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Konnsept LLP को WhatsApp करें"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#1E7A4C] px-3.5 font-sans text-[0.88rem] font-medium text-white shadow-[0_6px_14px_-8px_rgba(0,0,0,0.6)] transition-colors hover:bg-[#186640]"
-            >
-              <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
-                <path fill="currentColor" d={WA_ICON} />
-              </svg>
-              WhatsApp करें
-            </a>
-          </div>
+          <a
+            href={wedding.developer.whatsapp}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Konnsept LLP को WhatsApp करें"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#1E7A4C] text-white shadow-[0_6px_14px_-8px_rgba(0,0,0,0.6)] transition-colors hover:bg-[#186640]"
+          >
+            <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
+              <path fill="currentColor" d={WA_ICON} />
+            </svg>
+          </a>
         </div>
       </footer>
     </section>
