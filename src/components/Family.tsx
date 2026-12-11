@@ -79,7 +79,7 @@ export default function Family() {
 
         {/* contacts — clean cards: legible number, two equal, high-contrast actions */}
         <div id="sampark" className="mt-16 scroll-mt-24">
-          <div className="mx-auto max-w-4xl rounded-[28px] border border-[#d8bc86]/70 bg-[#FFFBF4] px-3 py-8 shadow-[0_28px_60px_-44px_rgba(110,31,51,0.55)] sm:px-8 md:py-10">
+          <div className="mx-auto max-w-4xl rounded-[28px] border border-gold/45 bg-[linear-gradient(160deg,rgba(251,245,234,0.82),rgba(244,233,214,0.9))] px-3 py-8 shadow-[0_24px_54px_-42px_rgba(43,21,48,0.5)] sm:px-8 md:py-10">
             <div className="flex items-center justify-center gap-3" aria-hidden="true">
               <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#b8925a]" />
               <svg viewBox="-10 -10 20 20" width="12" height="12">
@@ -87,21 +87,23 @@ export default function Family() {
               </svg>
               <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#b8925a]" />
             </div>
-            <h3 className="fm-rise mt-3 font-display text-[clamp(1.7rem,6vw,2.3rem)] leading-[1.3] text-[#2B1530]">संपर्क करें</h3>
+            <h3 className="fm-rise mt-3 font-display text-[clamp(1.7rem,6vw,2.3rem)] leading-[1.3] text-burgundy">संपर्क करें</h3>
             <ul className="mt-6 grid gap-3.5 sm:gap-4 md:grid-cols-3">
               {wedding.contacts.map((p) => (
-                <li key={p} className="fm-rise rounded-2xl border border-[#e8d6b2] bg-white px-3 py-5 shadow-[0_10px_24px_-20px_rgba(43,21,48,0.6)] sm:px-4">
-                  <p className="flex items-center justify-center gap-2 font-sans text-[1.45rem] font-semibold leading-none tabular-nums text-[#2B1530]">
-                    <svg viewBox="0 0 24 24" className="h-[18px] w-[18px] shrink-0 text-[#B8925A]" aria-hidden="true">
-                      <path fill="currentColor" d={PHONE_ICON} />
-                    </svg>
+                <li key={p} className="fm-rise rounded-[22px] border border-gold/35 bg-[#FBF5EA]/65 px-3 py-5 shadow-[0_12px_26px_-22px_rgba(43,21,48,0.55)] sm:px-4">
+                  <p className="flex items-center justify-center gap-2 font-sans text-[1.45rem] font-semibold leading-none tabular-nums text-plum">
+                    <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full border border-gold/30 bg-cream/75">
+                      <svg viewBox="0 0 24 24" className="h-[16px] w-[16px] text-gold" aria-hidden="true">
+                        <path fill="currentColor" d={PHONE_ICON} />
+                      </svg>
+                    </span>
                     <span>{formatPhone(p)}</span>
                   </p>
                   <div className="mt-4 grid grid-cols-2 gap-2.5">
                     <a
                       href={`tel:+91${p}`}
                       aria-label={`${formatPhone(p)} पर कॉल करें`}
-                      className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-full bg-[#6E1F33] px-2 font-sans text-[0.98rem] font-medium text-white shadow-[0_6px_14px_-8px_rgba(110,31,51,0.8)] transition-colors hover:bg-[#5a1829] active:bg-[#4d1423]"
+                      className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-full border border-burgundy/20 bg-burgundy px-2 font-sans text-[0.95rem] font-medium text-ivory shadow-[0_7px_16px_-11px_rgba(110,31,51,0.8)] transition-[transform,background-color,box-shadow] hover:bg-[#5a1829] active:scale-[0.98]"
                     >
                       <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true">
                         <path fill="currentColor" d={PHONE_ICON} />
@@ -113,7 +115,7 @@ export default function Family() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${formatPhone(p)} पर WhatsApp करें`}
-                      className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-full bg-[#1E7A4C] px-2 font-sans text-[0.98rem] font-medium text-white shadow-[0_6px_14px_-8px_rgba(30,122,76,0.8)] transition-colors hover:bg-[#186640] active:bg-[#145736]"
+                      className="inline-flex min-h-[48px] items-center justify-center gap-1.5 rounded-full border border-[#56664C]/20 bg-[#56664C] px-2 font-sans text-[0.95rem] font-medium text-ivory shadow-[0_7px_16px_-11px_rgba(43,60,37,0.7)] transition-[transform,background-color,box-shadow] hover:bg-[#46553D] active:scale-[0.98]"
                     >
                       <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0" aria-hidden="true">
                         <path fill="currentColor" d={WA_ICON} />
