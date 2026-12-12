@@ -10,22 +10,23 @@ export type WeddingEvent = {
   name: string;
   date: string; // "24 दिसंबर 2026"
   day: string; // "गुरुवार"
-  /** Display time, e.g. "दोपहर 3:00 बजे". Omitted when no time has been confirmed (Haldi). */
+  /** Display time, e.g. "दोपहर 3:00 बजे". */
   time?: string;
-  /** ISO start time with IST offset. Omitted together with `time`. */
+  /** ISO start time with IST offset. */
   startsAt?: string;
   venue?: { name: string; area: string };
   note: string;
 };
 
-/** Ceremonies in date order. हल्दी has no confirmed time, so none is shown. */
+/** Ceremonies in date order. */
 const EVENTS: WeddingEvent[] = [
   {
     id: "haldi",
     name: "हल्दी",
     date: "24 दिसंबर 2026",
     day: "गुरुवार",
-    // time not confirmed yet — intentionally left out (nothing is shown)
+    time: "दोपहर 3:00 बजे",
+    startsAt: "2026-12-24T15:00:00+05:30",
     note: "हल्दी की रौनक, अपनों के संग",
   },
   {

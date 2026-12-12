@@ -119,10 +119,12 @@ export default function Haldi() {
           <span className="h-px w-14 bg-gradient-to-l from-transparent to-[#C9962B]" />
         </div>
         <h2 className="hd-line hd-title mt-3 font-display text-[clamp(2.8rem,11vw,4.6rem)] leading-[1.15] text-[#8A5A12]"><TypewriterText text="हल्दी" /></h2>
-        <p className="hd-line mt-2 font-serif text-[clamp(1.15rem,4.4vw,1.5rem)] text-ink">
-          {haldi.date} <span className="px-1 text-[#C9962B]">|</span> {haldi.day}
-        </p>
-        <p className="hd-line mx-auto mt-3 max-w-[30ch] font-serif text-[clamp(1.02rem,3.8vw,1.2rem)] text-[#7E5A2E]">रंग, रौनक और अपनों की मुस्कानें।</p>
+        <p className="hd-line mt-2 font-serif text-[clamp(1.15rem,4.4vw,1.5rem)] text-ink">{haldi.date}</p>
+        {haldi.time && (
+          <p className="hd-line mt-1 font-serif text-[clamp(1.02rem,4vw,1.25rem)] text-[#7E5A2E]">
+            {haldi.day} <span className="px-1 text-[#C9962B]">|</span> {haldi.time}
+          </p>
+        )}
       </div>
     </section>
   );
