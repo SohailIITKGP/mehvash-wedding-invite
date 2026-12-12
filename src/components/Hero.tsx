@@ -173,9 +173,6 @@ export default function Hero({ revealed }: { revealed: boolean }) {
           </span>
           <span className="block text-[clamp(3rem,13vw,6.2rem)]"><TypewriterText className="typewriter-second" text={wedding.coupleParts[2]} /></span>
         </h1>
-        <p className="mt-6 [@media(max-height:800px)]:mt-4 font-serif text-[clamp(0.98rem,3.4vw,1.15rem)] text-[#4A3440]">
-          {wedding.bride.fullName} <span className="text-gold">·</span> {wedding.groom.fullName}
-        </p>
         <div className="mt-5 [@media(max-height:800px)]:mt-3 flex items-center gap-3 text-gold" aria-hidden="true">
           <span className="h-px w-14 bg-gradient-to-r from-transparent to-gold" />
           <span className="h-1.5 w-1.5 rotate-45 bg-gold" />

@@ -14,14 +14,15 @@ const INVITE = [
   "आपकी मौजूदगी और दुआएँ हमारे लिए बहुत खास हैं।",
 ];
 
-function Side({ title, person, parents, city, tone }: { title: string; person: string; parents: string; city: string; tone: string }) {
+function Side({ title, person, father, mother, city, tone }: { title: string; person: string; father: string; mother: string; city: string; tone: string }) {
   return (
     <div className="fm-rise text-center">
       <p className="font-serif text-[0.95rem]" style={{ color: tone }}>
         {title}
       </p>
       <p className="mt-2 font-display text-[clamp(1.8rem,6.5vw,2.5rem)] leading-[1.25] text-plum">{person}</p>
-      <p className="mt-3 font-serif text-[clamp(1.05rem,3.8vw,1.2rem)] text-ink/85">{parents}</p>
+      <p className="mt-3 font-serif text-[clamp(1.05rem,3.8vw,1.2rem)] text-ink/85">{father}</p>
+      <p className="mt-1 font-serif text-[clamp(1.05rem,3.8vw,1.2rem)] text-ink/85">{mother}</p>
       <p className="mt-1 font-serif text-[0.98rem] text-[#5A4450]">{city}</p>
     </div>
   );
@@ -75,12 +76,12 @@ export default function Family() {
 
         {/* families */}
         <div className="mt-14 grid items-start gap-10 md:grid-cols-[1fr_auto_1fr] md:gap-12">
-          <Side title="दुल्हन" person={wedding.bride.fullName} parents={wedding.brideFamily} city={wedding.bride.city} tone="#8E3B52" />
+          <Side title="दुल्हन" person={wedding.bride.fullName} father={wedding.bride.father} mother={wedding.bride.mother} city={wedding.bride.city} tone="#8E3B52" />
           <div className="fm-rule mx-auto hidden h-40 w-px origin-top bg-gradient-to-b from-gold/0 via-gold to-gold/0 md:block" aria-hidden="true" />
           <svg viewBox="-10 -10 20 20" width="16" height="16" className="fm-rise mx-auto md:hidden" aria-hidden="true">
             <path d={petalRing(4, 0, 9, 4)} fill="#B8925A" />
           </svg>
-          <Side title="दूल्हा" person={wedding.groom.fullName} parents={wedding.groomFamily} city={wedding.groom.city} tone="#4F5C2E" />
+          <Side title="दूल्हा" person={wedding.groom.fullName} father={wedding.groom.father} mother={wedding.groom.mother} city={wedding.groom.city} tone="#4F5C2E" />
         </div>
 
         <div className="mt-14">
