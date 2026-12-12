@@ -233,8 +233,8 @@ export default function Opening({ onDone }: { onDone: () => void }) {
       if (reduce) return;
       // the names settle into place while the entrance gently opens, keeping the first frame readable
       gsap.timeline()
-        .from(".opening-card", { y: -18, scale: 0.96, opacity: 0, duration: 0.85, ease: "power3.out" })
-        .from(".opening-card .typewriter-char", { y: 8, opacity: 0, duration: 0.35, stagger: 0.018, ease: "power2.out" }, "-=0.45")
+        .from(".opening-identity", { y: -18, scale: 0.96, opacity: 0, duration: 0.85, ease: "power3.out" })
+        .from(".opening-identity .typewriter-char", { y: 8, opacity: 0, duration: 0.35, stagger: 0.018, ease: "power2.out" }, "-=0.45")
         .from(".btn-enter", { y: 14, opacity: 0, scale: 0.94, duration: 0.55, ease: "back.out(1.5)" }, "-=0.25");
       gsap.from(cam.current, { W: 860, duration: 1.35, ease: "power2.out", onUpdate: apply });
     }, root);
@@ -286,19 +286,23 @@ export default function Opening({ onDone }: { onDone: () => void }) {
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-[34%] bg-gradient-to-t from-[#0f0714]/85 to-transparent" />
 
       <div className="op-text absolute inset-x-0 top-0 flex justify-center px-4 pt-[max(1.7rem,4svh)] text-center [@media(max-height:620px)]:pt-3">
-        <div className="opening-card relative flex max-w-3xl flex-col items-center px-6 py-4 [@media(max-height:620px)]:py-2">
-          <span className="opening-card-flower" aria-hidden="true" />
-        <p className="font-serif text-[0.95rem] tracking-[0.12em] text-[#ead7b3]">जश्न-ए-शादी</p>
-        <h1 className="op-title mt-2 [@media(max-height:620px)]:mt-0 flex flex-col items-center font-display leading-[1.08] md:flex-row md:items-center md:gap-5" aria-label={wedding.couple}>
+        <div className="opening-identity relative flex max-w-3xl flex-col items-center py-4 [@media(max-height:620px)]:py-2">
+          <div className="opening-monogram" aria-hidden="true">
+            <span>{wedding.coupleParts[0].slice(0, 1)}</span>
+            <i />
+            <span>{wedding.coupleParts[2].slice(0, 1)}</span>
+          </div>
+          <p className="opening-kicker font-serif text-[0.82rem] tracking-[0.22em] text-[#f3e1ae]">जश्न-ए-शादी</p>
+        <h1 className="op-title mt-3 [@media(max-height:620px)]:mt-1 flex flex-col items-center font-display leading-[1.08] md:flex-row md:items-center md:gap-5" aria-label={wedding.couple}>
           <span className="gold-text gold-shine text-[clamp(2.6rem,10vw,4.6rem)] [@media(max-height:620px)]:text-[2.2rem]"><TypewriterText className="typewriter-first" text={wedding.coupleParts[0]} /></span>
           <span className="my-1 flex items-center gap-3 font-serif text-[clamp(1.05rem,3.6vw,1.35rem)] text-[#f6e9ca] md:my-0 md:pt-3">
-            <span className="h-px w-8 bg-gradient-to-r from-transparent to-[#d8bc86]" />
+            <span className="h-px w-10 bg-gradient-to-r from-transparent to-[#d8bc86]" />
             <TypewriterText className="typewriter-middle" text={wedding.coupleParts[1]} />
-            <span className="h-px w-8 bg-gradient-to-l from-transparent to-[#d8bc86]" />
+            <span className="h-px w-10 bg-gradient-to-l from-transparent to-[#d8bc86]" />
           </span>
           <span className="gold-text gold-shine text-[clamp(2.6rem,10vw,4.6rem)] [@media(max-height:620px)]:text-[2.2rem]"><TypewriterText className="typewriter-second" text={wedding.coupleParts[2]} /></span>
         </h1>
-        <p className="mt-2 font-serif text-[clamp(1.05rem,3.6vw,1.3rem)] text-[#fbf5ea] [@media(max-height:620px)]:mt-0">{wedding.weddingDateShort}</p>
+        <p className="opening-date mt-3 font-serif text-[clamp(1.05rem,3.6vw,1.3rem)] text-[#fbf5ea] [@media(max-height:620px)]:mt-1">{wedding.weddingDateShort}</p>
         </div>
       </div>
 

@@ -326,47 +326,47 @@ body.is-locked {
 }
 
 /* ───────── the single entrance button ───────── */
-.opening-card {
-  min-width: min(92vw, 760px);
-  border: 1px solid rgba(234, 215, 179, 0.6);
-  border-radius: 1.7rem;
-  background:
-    linear-gradient(145deg, rgba(66, 32, 58, 0.94), rgba(32, 15, 38, 0.82)),
-    radial-gradient(circle at 50% 0%, rgba(255, 219, 161, 0.2), transparent 58%);
-  box-shadow:
-    0 22px 55px -28px rgba(8, 3, 12, 0.95),
-    inset 0 1px 0 rgba(255, 246, 226, 0.14),
-    inset 0 0 36px rgba(184, 146, 90, 0.06);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
+.opening-identity {
+  width: min(92vw, 880px);
+  text-shadow: 0 3px 18px rgba(15, 7, 20, 0.9);
 }
-.opening-card::before,
-.opening-card::after {
-  content: "";
-  position: absolute;
-  top: 50%;
-  width: clamp(18px, 5vw, 46px);
+.opening-monogram {
+  display: flex;
+  align-items: center;
+  gap: 0.38rem;
+  margin-bottom: 0.35rem;
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+  color: #fff5d6;
+}
+.opening-monogram span {
+  display: grid;
+  width: 29px;
+  height: 29px;
+  place-items: center;
+  border: 1px solid rgba(234, 215, 179, 0.78);
+  border-radius: 50% 50% 50% 12%;
+  background: rgba(43, 21, 48, 0.66);
+  box-shadow: 0 8px 22px rgba(15, 7, 20, 0.38);
+}
+.opening-monogram i {
+  width: 42px;
   height: 1px;
-  background: linear-gradient(90deg, transparent, #d8bc86);
-  opacity: 0.75;
+  background: linear-gradient(90deg, transparent, #d8bc86, transparent);
 }
-.opening-card::before {
-  left: clamp(14px, 3vw, 28px);
+.opening-kicker {
+  position: relative;
+  width: max-content;
+  padding: 0.22rem 1.2rem;
+  border-inline: 1px solid rgba(234, 215, 179, 0.42);
 }
-.opening-card::after {
-  right: clamp(14px, 3vw, 28px);
-  transform: rotate(180deg);
-}
-.opening-card-flower {
-  position: absolute;
-  top: -7px;
-  left: 50%;
-  width: 14px;
-  height: 14px;
-  border: 1px solid #d8bc86;
-  background: #6e1f33;
-  transform: translateX(-50%) rotate(45deg);
-  box-shadow: 0 0 18px rgba(216, 188, 134, 0.45);
+.opening-date {
+  position: relative;
+  padding: 0.16rem 1.1rem;
+  border-radius: 999px;
+  background: rgba(43, 21, 48, 0.48);
+  box-shadow: 0 8px 26px rgba(15, 7, 20, 0.28);
+  backdrop-filter: blur(5px);
 }
 .btn-enter {
   position: relative;
