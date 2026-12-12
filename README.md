@@ -17,7 +17,7 @@ to Vercel as is.
 
   No time is shown, because none is confirmed yet.
 - **Timeline.** There are four ceremonies, grouped by date: हल्दी (24 दिसंबर, no time), मेहंदी (25 दिसंबर, शाम 6:00 बजे), दावत-ए-आम (27 दिसंबर, शाम 6:00 बजे) and सुन्नत-ए-निकाह (27 दिसंबर, रात 8:00 बजे).
-- **Bride section.** The section shows the label “दुल्हन”, the heading “मेहवश” and the new welcome text. The name/city line was removed.
+- **Bride section.** The section shows the label “दुल्हन”, the heading “मेहवश बेलिम” and the new welcome text. The name/city line was removed.
 - **Baraat removed completely.** The scene, its characters, the dhol audio layer and the nav link are gone.
 - **Venue.** There is exactly **one** Maps button on the whole site, “लोकेशन देखें”, and it points to the exact venue coordinates. “रास्ता देखें” was removed. The timeline shows the Daawat venue as plain text.
 - **Calendar removed.** The button, the `.ics` route and its code are gone. The countdown and the share button remain.
@@ -31,8 +31,8 @@ to Vercel as is.
 ## Page order
 
 1. Opening
-2. Hero (मेहवश हमराह मोनू)
-3. दुल्हन (मेहवश)
+2. Hero (मेहवश बेलिम हमराह मोनू तंवर)
+3. दुल्हन (मेहवश बेलिम)
 4. हल्दी
 5. मेहंदी
 6. शादी के कार्यक्रम
@@ -50,7 +50,7 @@ Every scene plays automatically, once, when it comes into view. Nothing is pinne
 - `npm install` / `npm ci` and `npm run build` succeed. The production build has no TypeScript errors.
 - Headless Chromium was run at 320×568, 360×740, 375×667, 390×844, 430×932, 768×1024, 1024×768 and 1440×900:
   - The opening shows on load and again after a reload; there is no “छोड़ें”; the hero is not clipped; the scroll cue is visible.
-  - The bride section shows exactly “दुल्हन” / “मेहवश” and the new text, with no city line.
+  - The bride section shows exactly “दुल्हन” / “मेहवश बेलिम” and the new text, with no city line.
   - The Haldi section shows “हल्दी” and “24 दिसंबर 2026 | गुरुवार”, and no time.
   - Mehendi shows 25 दिसंबर 2026 · शुक्रवार | शाम 6:00 बजे, and all 4 timeline entries render correctly.
   - The page has exactly one Maps link, with the exact coordinates.

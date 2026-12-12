@@ -91,8 +91,8 @@ export default function Nav({ visible }: { visible: boolean }) {
                 म<span className="text-gold">·</span>म
               </span>
             </span>
-            <span className="whitespace-nowrap font-display text-[1rem] text-[#2B1530]">
-              मेहवश <span className="font-serif text-[0.85rem] text-[#8E3B52]">हमराह</span> मोनू
+            <span className="max-w-[22rem] text-wrap font-display text-[1rem] leading-tight text-[#2B1530]">
+              मेहवश बेलिम <span className="font-serif text-[0.85rem] text-[#8E3B52]">हमराह</span> मोनू तंवर
             </span>
           </a>
           <nav className="hidden items-center gap-1 lg:flex" aria-label="मुख्य">
