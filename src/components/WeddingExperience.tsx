@@ -15,6 +15,7 @@ import Venue from "./Venue";
 import Family from "./Family";
 import Finale from "./Finale";
 import { Petals } from "./ornaments";
+import AutoJourney from "./AutoJourney";
 
 /** Everything below the hero. Memoized: revealing the site must not re-render these heavy scenes. */
 const Story = memo(function Story() {
@@ -52,7 +53,7 @@ export default function WeddingExperience() {
     <MusicProvider>
       {!revealed && <Opening onDone={() => setRevealed(true)} />}
       <Nav visible={revealed} />
-      <main>
+      <main className="site-dark">
         <Hero revealed={revealed} />
         <RevealedCtx.Provider value={revealed}>
           <Story />
@@ -63,6 +64,7 @@ export default function WeddingExperience() {
           <Petals count={12} colors={["#E8B4BE", "#F3D9D2", "#FFFDF6", "#EAD7B3"]} seed={42} />
         </div>
       )}
+      <AutoJourney visible={revealed} />
       <MusicToggle visible={revealed} />
     </MusicProvider>
   );

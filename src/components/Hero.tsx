@@ -5,7 +5,7 @@ import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
 import { archPath, petalRing } from "@/lib/svg";
 import { wedding } from "@/lib/wedding";
-import { TypewriterText, useTypewriterSequence } from "./TypewriterText";
+import { TypewriterText } from "./TypewriterText";
 
 gsap.registerPlugin(useGSAP);
 
@@ -78,14 +78,6 @@ function ScrollCue({ show }: { show: boolean }) {
 
 export default function Hero({ revealed }: { revealed: boolean }) {
   const root = useRef<HTMLElement>(null);
-  useTypewriterSequence(
-    root,
-    ".h-title .typewriter-first .typewriter-char",
-    ".h-title .typewriter-middle .typewriter-char",
-    ".h-title .typewriter-second .typewriter-char",
-    revealed,
-    1.4,
-  );
 
   useGSAP(
     () => {
@@ -124,14 +116,13 @@ export default function Hero({ revealed }: { revealed: boolean }) {
 
   return (
     <section ref={root} id="top" className="relative flex min-h-[100svh] items-center justify-center overflow-hidden bg-ivory paper px-5 pb-32 pt-24 [@media(max-height:800px)]:pb-24 [@media(max-height:800px)]:pt-16">
-      {/* warm wash */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,#fff9ef_0%,#fbf5ea_45%,#f1e3cc_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_40%,#392044_0%,#211228_48%,#100914_100%)]" />
 
       {/* layered arches */}
       <svg viewBox="-20 -20 560 800" className="pointer-events-none absolute left-1/2 top-[52%] h-[min(94svh,980px)] -translate-x-1/2 -translate-y-1/2" aria-hidden="true">
-        <path className="h-arch" d={outer} fill="#F4E9D6" stroke="#EAD7B3" strokeWidth="2" style={{ transformOrigin: "260px 760px" }} />
-        <path className="h-arch" d={inner} transform="translate(40 50)" fill="#FBF5EA" stroke="#B8925A" strokeOpacity="0.55" strokeWidth="1.5" style={{ transformOrigin: "260px 760px" }} />
-        <path className="h-arch" d={archPath(400, 650, 280, 9)} transform="translate(60 92)" fill="none" stroke="#3E1F42" strokeOpacity="0.12" strokeWidth="1" strokeDasharray="2 6" style={{ transformOrigin: "260px 760px" }} />
+        <path className="h-arch" d={outer} fill="#26142f" stroke="#EAD7B3" strokeWidth="2" style={{ transformOrigin: "260px 760px" }} />
+        <path className="h-arch" d={inner} transform="translate(40 50)" fill="#1b1024" stroke="#B8925A" strokeOpacity="0.65" strokeWidth="1.5" style={{ transformOrigin: "260px 760px" }} />
+        <path className="h-arch" d={archPath(400, 650, 280, 9)} transform="translate(60 92)" fill="none" stroke="#e6c6ff" strokeOpacity="0.2" strokeWidth="1" strokeDasharray="2 6" style={{ transformOrigin: "260px 760px" }} />
       </svg>
 
       {/* hanging strands */}
@@ -158,11 +149,11 @@ export default function Hero({ revealed }: { revealed: boolean }) {
         <Spray flip />
       </div>
 
-      <div className="h-text relative z-10 flex max-w-xl flex-col items-center rounded-[48px] bg-[radial-gradient(closest-side,rgba(251,245,234,0.92),rgba(251,245,234,0.7)_70%,rgba(251,245,234,0))] px-6 py-4 text-center [@media(max-height:800px)]:py-1">
-        <p className="font-serif text-[1.02rem] text-burgundy">जश्न-ए-शादी</p>
-        <h1 className="h-title mt-5 [@media(max-height:800px)]:mt-3 flex flex-col items-center font-display leading-[1.05] text-[#2B1530]" aria-label={wedding.couple}>
-          <span className="block text-[clamp(3rem,13vw,6.2rem)]"><TypewriterText className="typewriter-first" text={wedding.coupleParts[0]} /></span>
-          <span className="my-2 flex items-center gap-3 font-serif text-[clamp(1.15rem,4vw,1.6rem)] text-[#8E3B52]">
+      <div className="h-text relative z-10 flex max-w-3xl flex-col items-center rounded-[48px] bg-[radial-gradient(closest-side,rgba(27,16,36,0.94),rgba(27,16,36,0.72)_70%,rgba(27,16,36,0))] px-8 py-6 text-center [@media(max-height:800px)]:py-2">
+        <p className="font-serif text-[1.02rem] text-[#f2b7c8]">जश्न-ए-शादी</p>
+        <h1 className="h-title mt-5 [@media(max-height:800px)]:mt-3 flex flex-col items-center font-display leading-[1.05] text-[#fff4e8]" aria-label={wedding.couple}>
+          <span className="gold-text gold-shine block text-[clamp(3rem,13vw,6.2rem)]"><TypewriterText className="typewriter-first" text={wedding.coupleParts[0]} /></span>
+          <span className="my-2 flex items-center gap-3 font-serif text-[clamp(1.15rem,4vw,1.6rem)] text-[#e8a7c7]">
             <svg viewBox="-10 -10 20 20" width="12" height="12" aria-hidden="true">
               <path d={petalRing(4, 0, 9, 4)} fill="#B8925A" />
             </svg>
@@ -171,15 +162,15 @@ export default function Hero({ revealed }: { revealed: boolean }) {
               <path d={petalRing(4, 0, 9, 4)} fill="#B8925A" />
             </svg>
           </span>
-          <span className="block text-[clamp(3rem,13vw,6.2rem)]"><TypewriterText className="typewriter-second" text={wedding.coupleParts[2]} /></span>
+          <span className="gold-text gold-shine block text-[clamp(3rem,13vw,6.2rem)]"><TypewriterText className="typewriter-second" text={wedding.coupleParts[2]} /></span>
         </h1>
         <div className="mt-5 [@media(max-height:800px)]:mt-3 flex items-center gap-3 text-gold" aria-hidden="true">
           <span className="h-px w-14 bg-gradient-to-r from-transparent to-gold" />
           <span className="h-1.5 w-1.5 rotate-45 bg-gold" />
           <span className="h-px w-14 bg-gradient-to-l from-transparent to-gold" />
         </div>
-        <p className="mt-5 [@media(max-height:800px)]:mt-3 font-serif text-[clamp(1.15rem,4vw,1.5rem)] text-[#2B1530]">{wedding.weddingDay}</p>
-        <p className="h-welcome mt-2 max-w-[26ch] font-serif text-[clamp(1rem,3.4vw,1.2rem)] leading-relaxed text-[#4A3440]">बेलिम ख़ानदान आपका तहे दिल से स्वागत करता है।</p>
+        <p className="mt-5 [@media(max-height:800px)]:mt-3 font-serif text-[clamp(1.15rem,4vw,1.5rem)] text-[#f1d9a8]">{wedding.weddingDay}</p>
+        <p className="h-welcome mt-2 max-w-[26ch] font-serif text-[clamp(1rem,3.4vw,1.2rem)] leading-relaxed text-[#f2e7ee]">बेलिम ख़ानदान आपका तहे दिल से स्वागत करता है।</p>
       </div>
       <ScrollCue show={revealed} />
     </section>

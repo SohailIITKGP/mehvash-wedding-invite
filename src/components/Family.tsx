@@ -76,12 +76,12 @@ export default function Family() {
 
         {/* families */}
         <div className="mt-14 grid items-start gap-10 md:grid-cols-[1fr_auto_1fr] md:gap-12">
-          <Side title="दुल्हन" person={wedding.bride.fullName} father={wedding.bride.father} mother={wedding.bride.mother} city={wedding.bride.city} tone="#8E3B52" />
+          <Side title="दुल्हन" person={wedding.bride.fullName} father={wedding.bride.father} mother={wedding.bride.mother} city={wedding.bride.city} tone="#f2a9bf" />
           <div className="fm-rule mx-auto hidden h-40 w-px origin-top bg-gradient-to-b from-gold/0 via-gold to-gold/0 md:block" aria-hidden="true" />
           <svg viewBox="-10 -10 20 20" width="16" height="16" className="fm-rise mx-auto md:hidden" aria-hidden="true">
             <path d={petalRing(4, 0, 9, 4)} fill="#B8925A" />
           </svg>
-          <Side title="दूल्हा" person={wedding.groom.fullName} father={wedding.groom.father} mother={wedding.groom.mother} city={wedding.groom.city} tone="#4F5C2E" />
+          <Side title="दूल्हा" person={wedding.groom.fullName} father={wedding.groom.father} mother={wedding.groom.mother} city={wedding.groom.city} tone="#c3d48f" />
         </div>
 
         <div className="mt-14">
@@ -128,7 +128,7 @@ export default function Family() {
                       rel="noopener noreferrer"
                       aria-label={`${formatPhone(p)} पर WhatsApp करें`}
                       title="WhatsApp करें"
-                      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-[#1E7A4C]/30 px-2 font-serif text-[0.9rem] text-[#1E7A4C] transition-colors hover:bg-[#1E7A4C]/5 active:scale-[0.98]"
+                      className="inline-flex min-h-11 items-center justify-center gap-1.5 rounded-full border border-[#62e6a3]/35 px-2 font-serif text-[0.9rem] text-[#62e6a3] transition-colors hover:bg-[#62e6a3]/10 active:scale-[0.98]"
                     >
                       <svg viewBox="0 0 24 24" className="h-4 w-4" aria-hidden="true">
                         <path fill="currentColor" d={WA_ICON} />

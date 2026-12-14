@@ -66,10 +66,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  // This is a hand-coloured light design. "only light" stops Android Chrome's
-  // auto-dark / Samsung Internet dark mode from recolouring it (which turned the
-  // hero names near-white on ivory and the contact cards dark brown).
-  colorScheme: "only light",
+  colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

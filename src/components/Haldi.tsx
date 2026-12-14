@@ -86,10 +86,10 @@ export default function Haldi() {
       id="haldi"
       ref={root}
       aria-label="हल्दी"
-      className="relative overflow-hidden pb-20 pt-16 md:pb-28 md:pt-20"
+      className="relative overflow-hidden pb-14 pt-12 md:pb-20 md:pt-14 lg:pb-12 lg:pt-10"
       style={{ background: "linear-gradient(180deg, #F4E9D6 0%, #FBF1DC 18%, #F8E7C2 72%, #F6ECDA 100%)" }}
     >
-      <div className="relative mx-auto aspect-[4/5] w-full max-w-[1400px] sm:aspect-[16/10] md:aspect-[16/9] md:max-h-[82svh]">
+      <div className="cinematic-frame relative mx-auto aspect-[4/5] w-full max-w-[1400px] sm:aspect-[16/10] md:aspect-[16/9] md:max-h-[68svh]">
         <svg
           ref={svg}
           viewBox="70 -40 1460 1036"
@@ -102,14 +102,14 @@ export default function Haldi() {
         </svg>
         <Petals count={9} colors={["#F4B63A", "#E8892A", "#FFF3DA", "#F5B79A"]} seed={24} />
         {/* edges melt into the section so the frame never looks boxed in */}
-        <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#FBF1DC] to-transparent" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#F8E7C2] to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-14 bg-gradient-to-b from-[#1b1420] to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#211722] to-transparent" />
         <div className="absolute bottom-4 left-4 z-10">
           <ReplayButton visible={state === "done"} onClick={replay} className="!bg-[#8A5A12]/70" />
         </div>
       </div>
 
-      <div className="relative mx-auto mt-6 px-5 text-center md:mt-10">
+      <div className="relative mx-auto mt-4 px-5 text-center md:mt-5">
         <div className="hd-line mx-auto flex items-center justify-center gap-3" aria-hidden="true">
           <span className="h-px w-14 bg-gradient-to-r from-transparent to-[#C9962B]" />
           <svg viewBox="-12 -12 24 24" width="20" height="20">
@@ -118,10 +118,10 @@ export default function Haldi() {
           </svg>
           <span className="h-px w-14 bg-gradient-to-l from-transparent to-[#C9962B]" />
         </div>
-        <h2 className="hd-line hd-title mt-3 font-display text-[clamp(2.8rem,11vw,4.6rem)] leading-[1.15] text-[#8A5A12]"><TypewriterText text="हल्दी" /></h2>
+        <h2 className="hd-line hd-title mt-3 font-display text-[clamp(2.8rem,11vw,4.6rem)] leading-[1.15] text-[#ffcf65]"><TypewriterText text="हल्दी" /></h2>
         <p className="hd-line mt-2 font-serif text-[clamp(1.15rem,4.4vw,1.5rem)] text-ink">{haldi.date}</p>
         {haldi.time && (
-          <p className="hd-line mt-1 font-serif text-[clamp(1.02rem,4vw,1.25rem)] text-[#7E5A2E]">
+          <p className="hd-line mt-1 font-serif text-[clamp(1.02rem,4vw,1.25rem)] text-[#f4d18c]">
             {haldi.day} <span className="px-1 text-[#C9962B]">|</span> {haldi.time}
           </p>
         )}

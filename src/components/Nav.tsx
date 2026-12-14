@@ -76,23 +76,21 @@ export default function Nav({ visible }: { visible: boolean }) {
         className={`fixed inset-x-0 top-0 z-50 transition-[transform,opacity,background-color,box-shadow] duration-500 ${
           show ? "translate-y-0 opacity-100" : "pointer-events-none -translate-y-full opacity-0"
         } ${
-          // phones/tablets: always a solid ivory bar (legible over any decoration, no costly backdrop blur);
-          // large screens: transparent over the hero, solid once scrolled
           solid
-            ? "border-b border-[#d8bc86]/50 bg-[#fbf5ea]/[0.97] shadow-[0_8px_24px_-18px_rgba(43,21,48,0.5)]"
-            : "border-b border-[#d8bc86]/50 bg-[#fbf5ea]/[0.97] shadow-[0_8px_24px_-18px_rgba(43,21,48,0.5)] lg:border-transparent lg:bg-transparent lg:shadow-none"
+            ? "border-b border-[#d9b7ff]/20 bg-[#17101e]/[0.96] shadow-[0_8px_24px_-18px_rgba(0,0,0,0.8)]"
+            : "border-b border-[#d9b7ff]/20 bg-[#17101e]/[0.96] shadow-[0_8px_24px_-18px_rgba(0,0,0,0.8)] lg:border-transparent lg:bg-transparent lg:shadow-none"
         }`}
         style={{ paddingTop: "env(safe-area-inset-top)" }}
       >
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4">
           <a href="#top" className="flex items-center gap-2.5" aria-label={`${wedding.couple} — ऊपर जाएँ`}>
-            <span className="grid h-10 w-10 shrink-0 place-items-center whitespace-nowrap rounded-full border border-gold/70 bg-[#fffaf1] font-display text-[0.78rem] leading-none text-plum">
+            <span className="grid h-10 w-10 shrink-0 place-items-center whitespace-nowrap rounded-full border border-[#e5c27b]/70 bg-[#26172e] font-display text-[0.78rem] leading-none text-[#fff0d6]">
               <span>
                 म<span className="text-gold">·</span>म
               </span>
             </span>
-            <span className="max-w-[22rem] text-wrap font-display text-[1rem] leading-tight text-[#2B1530]">
-              मेहवश बेलिम <span className="font-serif text-[0.85rem] text-[#8E3B52]">हमराह</span> मोनू तंवर
+            <span className="max-w-[22rem] text-wrap font-display text-[1rem] leading-tight text-[#fff4e8]">
+              मेहवश बेलिम <span className="font-serif text-[0.85rem] text-[#e8a7c7]">हमराह</span> मोनू तंवर
             </span>
           </a>
           <nav className="hidden items-center gap-1 lg:flex" aria-label="मुख्य">
@@ -103,7 +101,7 @@ export default function Nav({ visible }: { visible: boolean }) {
                   key={l.id}
                   href={`#${l.id}`}
                   aria-current={on ? "true" : undefined}
-                  className={`relative rounded-full px-3 py-1.5 font-serif text-[0.95rem] transition-colors ${on ? "text-burgundy" : "text-plum/85 hover:text-plum"}`}
+                  className={`relative rounded-full px-3 py-1.5 font-serif text-[0.95rem] transition-colors ${on ? "text-[#f0c77a]" : "text-[#fff4e8]/85 hover:text-[#f0c77a]"}`}
                 >
                   {l.label}
                   <span className={`absolute inset-x-3 -bottom-0.5 h-px origin-center bg-gold transition-transform duration-500 ${on ? "scale-x-100" : "scale-x-0"}`} />
@@ -114,19 +112,19 @@ export default function Nav({ visible }: { visible: boolean }) {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="grid h-11 w-11 place-items-center rounded-full border border-gold/60 bg-[#fffaf1] shadow-sm lg:hidden"
+            className="grid h-11 w-11 place-items-center rounded-full border border-[#e5c27b]/60 bg-[#26172e] shadow-sm lg:hidden"
             aria-label="मेन्यू खोलें"
             aria-expanded={open}
           >
             <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
-              <path d="M4 8h16M8 13h8M4 18h16" stroke="#2b1530" strokeWidth="1.6" strokeLinecap="round" />
+              <path d="M4 8h16M8 13h8M4 18h16" stroke="#fff4e8" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
           </button>
         </div>
       </header>
 
       <div
-        className={`fixed inset-0 z-[55] flex flex-col bg-[radial-gradient(120%_80%_at_50%_0%,#fff9ef,#f4e9d6)] transition-opacity duration-500 lg:hidden ${
+        className={`fixed inset-0 z-[55] flex flex-col bg-[radial-gradient(120%_80%_at_50%_0%,#382142,#17101e)] transition-opacity duration-500 lg:hidden ${
           open ? "opacity-100" : "pointer-events-none opacity-0"
         }`}
         role="dialog"
@@ -136,10 +134,10 @@ export default function Nav({ visible }: { visible: boolean }) {
         style={{ paddingTop: "env(safe-area-inset-top)", paddingBottom: "env(safe-area-inset-bottom)" }}
       >
         <div className="flex h-14 items-center justify-between px-4">
-          <span className="whitespace-nowrap font-display text-[1rem] text-[#2B1530]">{wedding.couple}</span>
-          <button type="button" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="grid h-11 w-11 place-items-center rounded-full border border-gold/50" aria-label="मेन्यू बंद करें">
+          <span className="whitespace-nowrap font-display text-[1rem] text-[#fff4e8]">{wedding.couple}</span>
+          <button type="button" onClick={() => setOpen(false)} tabIndex={open ? 0 : -1} className="grid h-11 w-11 place-items-center rounded-full border border-gold/50 text-[#fff4e8]" aria-label="मेन्यू बंद करें">
             <svg viewBox="0 0 24 24" className="h-5 w-5" aria-hidden="true">
-              <path d="M6 6l12 12M18 6 6 18" stroke="#2b1530" strokeWidth="1.6" strokeLinecap="round" />
+              <path d="M6 6l12 12M18 6 6 18" stroke="#fff4e8" strokeWidth="1.6" strokeLinecap="round" />
             </svg>
           </button>
         </div>
@@ -153,7 +151,7 @@ export default function Nav({ visible }: { visible: boolean }) {
                 onClick={() => setOpen(false)}
                 tabIndex={open ? 0 : -1}
                 aria-current={on ? "true" : undefined}
-                className={`flex min-h-[52px] items-center gap-3 px-6 font-display text-[1.75rem] leading-[1.3] transition-all duration-500 ${on ? "text-burgundy" : "text-plum"}`}
+                className={`flex min-h-[52px] items-center gap-3 px-6 font-display text-[1.75rem] leading-[1.3] transition-all duration-500 ${on ? "text-[#f0c77a]" : "text-[#fff4e8]"}`}
                 style={{ transitionDelay: open ? `${i * 45}ms` : "0ms", transform: open ? "none" : "translateY(10px)", opacity: open ? 1 : 0 }}
               >
                 <span className={`h-1.5 w-1.5 rotate-45 ${on ? "bg-burgundy" : "bg-gold/50"}`} />
@@ -163,7 +161,7 @@ export default function Nav({ visible }: { visible: boolean }) {
           })}
         </nav>
         <div className="flex justify-center pb-10">
-          <ShareButton className="btn btn-plum" />
+          <ShareButton className="btn btn-gold" />
         </div>
       </div>
     </>

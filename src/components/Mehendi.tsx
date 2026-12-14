@@ -313,7 +313,7 @@ export default function Mehendi() {
         <div className="mt-8 text-center">
           <h2 className="mh-title font-display text-[clamp(2.8rem,11vw,4.6rem)] leading-[1.15] text-[#4E5C30]"><TypewriterText text="मेहंदी" /></h2>
           <p className="mh-meta mt-2 font-serif text-[clamp(1.15rem,4.4vw,1.5rem)] text-ink">{ev.date}</p>
-          <p className="mh-meta mt-1 font-serif text-[clamp(1.02rem,4vw,1.25rem)] text-[#7E5A2E]">
+          <p className="mh-meta mt-1 font-serif text-[clamp(1.02rem,4vw,1.25rem)] text-[#d3e2aa]">
             {ev.day} | {ev.time}
           </p>
         </div>

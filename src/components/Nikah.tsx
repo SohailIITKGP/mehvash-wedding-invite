@@ -105,9 +105,9 @@ export default function Nikah() {
   );
 
   return (
-    <section id="nikah" ref={root} aria-label="निकाह" className="relative overflow-hidden bg-[#F4E9D6] pb-16 pt-16 md:pb-24 md:pt-20">
+    <section id="nikah" ref={root} aria-label="निकाह" className="relative overflow-hidden bg-[#F4E9D6] pb-12 pt-12 md:pb-16 md:pt-14">
 
-      <div className="relative mx-auto aspect-[4/5] w-full max-w-[1400px] sm:aspect-[16/10] md:aspect-[16/9] md:max-h-[82svh]">
+      <div className="cinematic-frame relative mx-auto aspect-[4/5] w-full max-w-[1400px] sm:aspect-[16/10] md:aspect-[16/9] md:max-h-[68svh]">
         <svg
           ref={svg}
           viewBox="250 395 1100 615"
@@ -126,7 +126,7 @@ export default function Nikah() {
         </div>
       </div>
 
-      <div className="mx-auto mt-6 grid max-w-5xl grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] items-center gap-5 px-5 md:mt-10 md:grid-cols-[260px_1fr] md:gap-12">
+      <div className="mx-auto mt-4 grid max-w-5xl grid-cols-[minmax(0,0.85fr)_minmax(0,1.4fr)] items-center gap-5 px-5 md:mt-6 md:grid-cols-[220px_1fr] md:gap-10 lg:grid-cols-[260px_1fr]">
         <div className="nk-cutaway mx-auto aspect-[3/4] w-full max-w-[260px]">
           {near && <BrideCutaway />}
         </div>
