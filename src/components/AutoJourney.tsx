@@ -109,43 +109,5 @@ export default function AutoJourney({ visible }: { visible: boolean }) {
     return () => window.clearTimeout(timer);
   }, [active, playing, visible]);
 
-  if (!visible) return null;
-
-  return (
-    <button
-      type="button"
-      aria-pressed={playing}
-      aria-label={playing ? "ऑटो-स्क्रॉल रोकें" : "ऑटो-स्क्रॉल शुरू करें"}
-      data-auto-journey
-      onClick={() => {
-        const next = !playing;
-        if (next) {
-          optedIn.current = true;
-          setActive(currentStopIndex());
-        }
-        pausedByUser.current = !next;
-        if (resumeTimer.current !== null) {
-          window.clearTimeout(resumeTimer.current);
-          resumeTimer.current = null;
-        }
-        setPlaying(next);
-      }}
-      className="fixed bottom-4 left-4 z-50 inline-flex min-h-12 items-center gap-2.5 rounded-full border border-[#d9b7ff]/35 bg-[#1a1025]/95 px-4 font-serif text-sm text-[#fff4e8] shadow-[0_12px_36px_-14px_rgba(0,0,0,0.8)] backdrop-blur-md transition hover:border-[#f0c77a]/80 hover:bg-[#281734]"
-      style={{ bottom: "max(1rem, env(safe-area-inset-bottom))", left: "max(1rem, env(safe-area-inset-left))" }}
-    >
-      <span className={`grid h-7 w-7 place-items-center rounded-full ${playing ? "bg-[#f0c77a] text-[#211127]" : "bg-[#b57be8] text-[#1a1025]"}`} aria-hidden="true">
-        {playing ? (
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor">
-            <path d="M5 3h2.5v10H5zm4.5 0H12v10H9.5z" />
-          </svg>
-        ) : (
-          <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="currentColor">
-            <path d="M5 3.2v9.6L13 8z" />
-          </svg>
-        )}
-      </span>
-      <span>{playing ? "ऑटो टूर चल रहा है" : "ऑटो टूर शुरू करें"}</span>
-      <span className="tabular-nums text-[#e9c98e]">{active + 1}/{STOPS.length}</span>
-    </button>
-  );
+  return null;
 }
